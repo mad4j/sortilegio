@@ -17,8 +17,9 @@ L'output va in `references/md/<nome>/`:
 il file `.md`, la cartella `images/` e `report.md`, che elenca avvisi,
 paragrafi mancanti e ogni operazione di ritaglio/allineamento applicata alle
 immagini, con fogli di contatto per il controllo visivo. I dadi a fondo
-pagina vengono scartati. Opzioni utili: `--pages 28-45`, `--skip-ornaments`,
-`--reuse-ocr` (riusa l'OCR già calcolato) e `--debug`.
+pagina vengono conservati come immagini. Opzioni utili: `--pages 28-45`,
+`--skip-ornaments`, `--reuse-ocr` (riusa l'OCR e le immagini già calcolati,
+senza richiedere Tesseract) e `--debug`.
 
 ## Creare il progetto mdBook
 
