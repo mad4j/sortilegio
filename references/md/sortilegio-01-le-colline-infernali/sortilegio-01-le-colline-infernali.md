@@ -18,8 +18,8 @@
 - [Libra, la dea della giustizia](#libra-la-dea-della-giustizia)
 - [Equipaggiamento e provviste](#equipaggiamento-e-provviste)
 - [La leggenda della Corona dei Re](#la-leggenda-della-corona-dei-re)
-- Mappa del territorio di Kakhabad
-- Foglio Avventura
+- [Mappa del territorio di Kakhabad](#mappa-del-territorio-di-kakhabad)
+- [Foglio Avventura](#foglio-avventura)
 - [Le colline infernali](#le-colline-infernali)
 - [Libro della Magia](#libro-della-magia)
 - [Qualche suggerimento](#qualche-suggerimento)
@@ -192,7 +192,11 @@ Ti sei offerto volontario per questa ricerca, e la tua missione è chiara: devi 
 
 ![Illustrazione](images/p027-illustration.png)
 
+## Mappa del territorio di Kakhabad
+
 ![Illustrazione a doppia pagina (pagine 28-29 del PDF)](images/p028-029-spread.png)
+
+## Foglio Avventura
 
 ![Illustrazione a doppia pagina (pagine 30-31 del PDF)](images/p030-031-spread.png)
 
@@ -211,6 +215,8 @@ Il sergente avanza verso di te e ti stringe la mano. «Non ti auguro buon viaggi
 Gli stringi la mano e lo ringrazi, quindi avanzi risolutamente verso la Porta e la attraversi. Il volto della gente che assiste alla partenza esprime tutte le speranze riposte in te e nel successo della tua missione. Li saluti con un cenno della mano e ti volgi verso le colline. L’aria del mattino è frizzante e il sole che si sta levando tinge le colline con colori di una bellezza così naturale da far dimenticare le diavolerie che ti attendono. Con passo sicuro ti incammini sul sentiero che si apre davanti a te: la tua missione ha inizio!
 
 Vai al [178](#178).
+
+![Dadi (pagina 33 del PDF)](images/p033-dice.png)
 
 ### 2
 
@@ -252,6 +258,8 @@ Scappando via riesci finalmente ad evitare i tiri di quelle piccole, ma fastidio
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 35 del PDF)](images/p035-dice.png)
+
 ### 8
 
 Ti stendi sul letto e ti rilassi. Ma all’esterno della locanda c’è una gran confusione, e sei costretto a balzare dal letto quando una banda di Svinn fa irruzione nella stanza e ti circonda. Prima che tu possa reagire due di loro ti afferrano per le braccia e ti conducono fuori, per portarti in una capanna ai margini del villaggio.
@@ -278,6 +286,8 @@ Vai al [196](#196).
 
 Appena ti vedono ti osservano meravigliate e si mettono a parlottare in tono eccitato. Una di loro si alza in volo sopra di te per guardarti più da vicino. Tenti di parlarle (vai al [113](#113)) o resti sulle tue e ti prepari all’azione difensiva (vai al [203](#203))?
 
+![Dadi (pagina 37 del PDF)](images/p037-dice.png)
+
 ![Illustrazione](images/p038-illustration.png)
 
 ### 13
@@ -293,6 +303,8 @@ Uscendo dal villaggio risali il bosco e trovi un posto riparato, in prossimità 
 Mentre l’Orco, ferito a morte, sta esalando l’ultimo respiro, dai un’occhiata nella stanza e cerchi di sgretolare qualcuna delle pietre nere come avevi visto fare a lui. Sfortunatamente non hai abbastanza forza per girare la manovella, ma in ogni caso puoi prendere le due gemme preziose che trovi sul tavolo. Ognuna di queste vale 10 Pezzi d’Oro, ma se le usi per comprare qualcosa non ti verrà dato il resto; per esempio, per comprare un oggetto che costa solo 2 Pezzi d’Oro dovrai rinunciare all’intera gemma. Ora lascia la stanza e la miniera, e ritorna al bivio.
 
 Vai al [144](#144).
+
+![Dadi (pagina 39 del PDF)](images/p039-dice.png)
 
 ### 16
 
@@ -348,6 +360,8 @@ Se dal dado è uscito:
 
 Se hai tentato la Fortuna e sei stato fortunato vai al [167](#167); se sei stato sfortunato procedi come indicato qui sopra, sperando che la sentinella non ti veda.
 
+![Dadi (pagina 41 del PDF)](images/p041-dice.png)
+
 ### 24
 
 Un pilastro crolla alle tue spalle e ti metti a correre a più non posso. Sei al buio e non riesci a vedere dove metti i piedi; improvvisamente ti trovi nel vuoto e, col cuore in gola, precipiti in fondo ad un fossato.
@@ -380,6 +394,8 @@ Se provi a scappare in qualche altro modo vai all’[83](#83); se invece invochi
 
 ![Ornamento](images/ornaments/ornament-09.png)
 
+![Dadi (pagina 43 del PDF)](images/p043-dice.png)
+
 ![Illustrazione](images/p044-illustration.png)
 
 ### 27
@@ -398,6 +414,8 @@ Entri nel villaggio e incroci dei giovani del luogo che osservano con sorpresa i
 ### 29
 
 L’uomo accetta volentieri uno degli oggetti che hai trovato durante il viaggio, ti offre un boccale di birra e si mette a chiacchierare con te (vai al [191](#191)). Se non hai niente da offrirgli devi uscire immediatamente e dirigerti verso la locanda (vai al [92](#92)) o verso l’uscita del villaggio (vai al [21](#21)).
+
+![Dadi (pagina 45 del PDF)](images/p045-dice.png)
 
 ### 30
 
@@ -426,6 +444,8 @@ Gli spieghi che stai andando a Kharé e gli chiedi informazioni sul cammino da p
 Se accetti le sue condizioni, dagli il denaro e vai al [225](#225); se rifiuti e continui per conto tuo, vai all’[81](#81).
 
 ![Ornamento](images/ornaments/ornament-06.png)
+
+![Dadi (pagina 47 del PDF)](images/p047-dice.png)
 
 ### 34
 
@@ -461,6 +481,8 @@ A metà strada trovi una radura e vedi una piccola baracca di legno.
 
 Tira un dado, poi vai al [23](#23). Se lo desideri tenta la Fortuna, ma fallo prima di andare al [23](#23).
 
+![Dadi (pagina 49 del PDF)](images/p049-dice.png)
+
 ![Illustrazione](images/p050-illustration.png)
 
 ### 39
@@ -489,6 +511,8 @@ La tua risposta è:
 - Alianna — vai al [143](#143)
 
 Se non sai il suo nome, tenta la Fortuna. Se sei fortunato prova ad indovinare la risposta; se sei sfortunato o preferisci non tentare la Fortuna, vai al [59](#59).
+
+![Dadi (pagina 51 del PDF)](images/p051-dice.png)
 
 ### 42
 
@@ -532,6 +556,8 @@ Se vinci vai al [186](#186). Se non vuoi combatterlo puoi servirti di un incante
 
 ![Ornamento](images/ornaments/ornament-03.png)
 
+![Dadi (pagina 53 del PDF)](images/p053-dice.png)
+
 ### 48
 
 Ti metti a chiacchierare con lei e prendi il tuo (o meglio il suo) tè. Improvvisamente senti una fitta fortissima allo stomaco, e ti metti a tossire. Spaventato ti accorgi che ti stai irrigidendo e cerchi disperatamente di muoverti, ma la droga paralizzante sta facendo effetto e ben presto sei completamente immobilizzato. «Sei troppo sospettoso, straniero» ti dice ridendo, «e io faccio affidamento sugli stranieri diffidenti!»
@@ -552,6 +578,8 @@ Vai al [36](#36).
 
 La creatura porta un collare che ti interessa molto: è decorato con pietre preziose di colore verde, e deve valere molto. Prendilo, se lo desideri, ma poi lascia subito il villaggio e vai al [196](#196).
 
+![Dadi (pagina 55 del PDF)](images/p055-dice.png)
+
 ![Illustrazione](images/p056-illustration.png)
 
 ### 51
@@ -565,6 +593,8 @@ La piccola creatura si lancia in una conversazione animata con 1 suoi amici che 
 Vai al [203](#203).
 
 ![Ornamento](images/ornaments/ornament-05.png)
+
+![Dadi (pagina 57 del PDF)](images/p057-dice.png)
 
 ### 53
 
@@ -598,6 +628,8 @@ Mentre stai ancora cercando l’oggetto smarrito ti accorgi che l’erba che ti 
 
 ![Ornamento](images/ornaments/ornament-12.png)
 
+![Dadi (pagina 59 del PDF)](images/p059-dice.png)
+
 ### 58
 
 Segui il sentiero per metà della mattinata finché non raggiungi un bivio: puoi continuare diritto (vai al [46](#46)) o svoltare a ovest (vai al [10](#10)).
@@ -628,6 +660,8 @@ Arrivi ai margini del villaggio e ti sistemi sotto un al bero. Se vuoi puoi mang
 
 Vai al [45](#45).
 
+![Dadi (pagina 61 del PDF)](images/p061-dice.png)
+
 ![Illustrazione](images/p062-illustration.png)
 
 ### 63
@@ -645,6 +679,8 @@ O cerchi qualche altro modo per scappare (vai al [165](#165))? Se non hai ancora
 ### 64
 
 Mai nessuno nella storia delle colline Shamutanti era riuscito a sopravvivere al diluvio del demone, e tu non sarai sicuramente il primo. Mentre stai ancora tentando disperatamente di trovare una via d’uscita, l’acqua sale e ti riempie i polmoni...
+
+![Dadi (pagina 63 del PDF)](images/p063-dice.png)
 
 ### 65
 
@@ -672,6 +708,8 @@ Hai mangiato ieri? Se non l’hai fatto perdi 3 punti di Resistenza. Ci sono due
 
 Riprendi il cammino risalendo il fianco della collina e dopo alcune ore ti trovi quasi in cima. Ti fermi quando senti un rumore lontano che rivela la presenza di qualcuno: calpestii, grugniti e suoni metallici ti inducono a lasciare il sentiero e a proseguire per il bosco. Prima di arrivare in prossimità di una radura ti nascondi dietro un albero, da dove puoi vedere un gruppo di Goblin che si stanno affaccendando davanti all’entrata di una miniera: C’è un gran viavai di gente che entra ed esce portando secchi pieni di pepite scintillanti e di rocce opache. Dalla tua posizione puoi scivolare con facilità all’interno della miniera per vedere se riesci a trovare qualcosa di interessante (vai al [175](#175)); se preferisci puoi ignorare la miniera e sgattaiolare via, verso un sentiero che sale e scende sulle colline lontane (vai al [13](#13)).
 
+![Dadi (pagina 65 del PDF)](images/p065-dice.png)
+
 ### 69
 
 Riesci a passare davanti al posto di guardia senza che la sentinella ti veda.
@@ -698,6 +736,8 @@ Vai al [126](#126).
 
 ![Ornamento](images/ornaments/ornament-01.png)
 
+![Dadi (pagina 67 del PDF)](images/p067-dice.png)
+
 ![Illustrazione](images/p068-illustration.png)
 
 ### 73
@@ -716,6 +756,8 @@ Se vinci vai al [50](#50). Se preferisci puoi servirti della magia:
 |---|---|---|---|---|
 | [315](#315) | [402](#402) | [425](#425) | [335](#335) | [440](#440) |
 
+![Dadi (pagina 69 del PDF)](images/p069-dice.png)
+
 ![Illustrazione](images/p070-illustration.png)
 
 ### 75
@@ -727,6 +769,8 @@ Vai al [134](#134).
 ### 76
 
 Trovi un posto riparato tra le rocce, ai bordi di un ruscello, e ti prepari per la notte. Se da quando hai lasciato il piccolo avamposto non hai ancora mangiato e se hai ancora provviste puoi farlo ora, guadagnando 2 punti di Resistenza (solo 1 se ha: già mangiato). Il gorgoglio dell’acqua ti concilia il sonno e a poco a poco ti addormenti, ma dopo un po’ sei svegliato da dei tonfi provocati da qualcosa che cade nell’acqua. Dal luogo in cui ti sei accampato puoi vedere uno strano spettacolo: tre magre creaturine stanno gettando delle pietre nel fiume; hanno un sembiante umano e sono avvolte da un alone luminoso che manda dei bagliori di luce rossa. Di tanto in tanto le senti ridere, soddisfatte di essere riuscite a colpire a segno: vedi dei pesci balzare in aria e, come sospinti da una forza magica, attraversare il fiume in volo per atterrare ai loro piedi. Ti raggomitoli su te stesso sperando che non ti vedano (vai al [281](#281)) o ti alzi e le chiami (vai al [12](#12))
+
+![Dadi (pagina 71 del PDF)](images/p071-dice.png)
 
 ### 77
 
@@ -766,6 +810,8 @@ Sfortunatamente non c’è altra via d’uscita. Stai ancora pensando al modo di
 
 Perdi 2 punti di Resistenza per aver proseguito senza riposarti. Inoltre c’è il pericolo che il rumore dei tuoi passi attiri l’attenzione di qualche creatura notturna. Vai al [123](#123) per vedere se incontri qualcuno, combatti se è necessario e ritorna a questo paragrafo. Dopo aver eseguito procedi andando al [31](#31).
 
+![Dadi (pagina 73 del PDF)](images/p073-dice.png)
+
 ![Illustrazione](images/p074-illustration.png)
 
 ### 85
@@ -789,6 +835,8 @@ Altrimenti puoi provare con i seguenti incantesimi:
 | GIG | DOZ | HOT | KIN | MUG |
 |---|---|---|---|---|
 | [339](#339) | [383](#383) | [297](#297) | [410](#410) | [287](#287) |
+
+![Dadi (pagina 75 del PDF)](images/p075-dice.png)
 
 ### 88
 
@@ -825,6 +873,8 @@ Tira i dadi: se il numero uscito è inferiore alla tua Abilità riesci a sfondar
 Vai al [105](#105).
 
 ![Ornamento](images/ornaments/ornament-02.png)
+
+![Dadi (pagina 77 del PDF)](images/p077-dice.png)
 
 ### 95
 
@@ -864,6 +914,8 @@ Ti calano nell’oscura cava del demone finché non raggiungi il fondo.
 
 Se Jann, la Minimite è ancora con te, vai al [286](#286), altrimenti vai al [197](#197).
 
+![Dadi (pagina 79 del PDF)](images/p079-dice.png)
+
 ![Illustrazione](images/p080-illustration.png)
 
 ### 101
@@ -892,6 +944,8 @@ I banditi avanzano verso di te emettendo dei grugniti. Combattili uno per volta.
 - **Secondo Bandito** — Abilità 7, Resistenza 8
 
 Se vinci vai al [56](#56). Se preferisci puoi usare uno di questi incantesimi:
+
+![Dadi (pagina 81 del PDF)](images/p081-dice.png)
 
 | FOF | GIG | BAM | LAW | YAZ |
 |---|---|---|---|---|
@@ -927,6 +981,8 @@ Vai al [280](#280).
 
 Trovi un posto adatto dove accamparti per la notte. Se durante il giorno non hai ancora mangiato e se hai con te i viveri puoi farlo adesso, e guadagni 2 punti di Resistenza. Se hai già mangiato, ma vuoi farlo di nuovo ne guadagni solo 1. Ti corichi e ti addormenti, ma può darsi che il sonno venga disturbato da creature notturne. Ricordati il numero di questo paragrafo (dovrai tornarci) e vai al [123](#123) per vedere se incontri qualcuno. Puoi aggiungere 2 punti al numero uscito considerando che le creature dei boschi non hanno l’abitudine di avvicinarsi agli accampamenti. L’indomani ti alzi e ti rimetti in viaggio. Se hai trascorso una notte tranquilla guadagni 2 punti di Resistenza, se bai incontrato qualche creatura, solo 1. Segui un sentiero che sale il fianco della collina. Vai al [36](#36).
 
+![Dadi (pagina 83 del PDF)](images/p083-dice.png)
+
 ### 109
 
 Guadagni 2 punti di Resistenza per esserti riposato, ma se 1eri non hai mangiato niente ne perdi 3. Ti svegli all’alba e vai al [222](#222).
@@ -949,6 +1005,8 @@ Se non intendi partecipare alla festa e cerchi una locanda vai al [92](#92); se 
 
 ![Ornamento](images/ornaments/ornament-06.png)
 
+![Dadi (pagina 85 del PDF)](images/p085-dice.png)
+
 ![Illustrazione](images/p086-illustration.png)
 
 ### 112
@@ -962,6 +1020,8 @@ Se invochi l’aiuto di Libra vai al [25](#25), altrimenti vai al [242](#242).
 ### 113
 
 Al tuo saluto la creatura si libra nell’aria e si avvicina prudentemente. Vedendo che non hai intenzione di farle del male ti invita ad andare a divertirti con le sue compagne. Ti unisci a loro (vai al [216](#216)) o le dici che preferisci restare dove sei per riposarti (vai al [52](#52))?
+
+![Dadi (pagina 87 del PDF)](images/p087-dice.png)
 
 ### 114
 
@@ -1001,6 +1061,8 @@ Il mostro ringhia minacciosamente, ma fai in modo di evitarlo e lui non ti attac
 
 Vai al [193](#193).
 
+![Dadi (pagina 89 del PDF)](images/p089-dice.png)
+
 ### 119
 
 Apri la porta: l’interno della capanna è in perfetto ordine; è evidente che la donna che abita qui è maniaca della pulizia. Le sedie sono disposte attorno ad un tavolo e un tappeto è posto in un angolo. La cucina è molto grande, segno che, chiunque essa sia, l’abitatrice è appassionata di gastronomia. Improvvisamente senti un lamento che proviene da dietro una credenza posta in un angolo della capanna, e mentre ti avvicini per vedere di cosa si tratta ti accorgi di una grande gabbia entro la quale è imprigionata una giovane donna dall’aspetto grazioso. «Gentile straniero» ti implora, «liberami da questa gabbia. Sono passati due giorni da quando quei dispettosi degli Elvin mi hanno imprigionata qui dentro. Per favore vuoi aiutarmi?»
@@ -1029,6 +1091,8 @@ Ora vai all’[87](#87).
 
 ![Ornamento](images/ornaments/ornament-05.png)
 
+![Dadi (pagina 91 del PDF)](images/p091-dice.png)
+
 ![Illustrazione](images/p092-illustration.png)
 
 ### 123
@@ -1055,6 +1119,8 @@ Dopo aver portato a termine il combattimento ritorna al paragrafo da dove sei ve
 
 «Non puoi sfuggire allo spirito di Mananka!» ti dice, «e sia maledetta la tua missione» Vedi il fumo contrarsi all’interno della scatola. Ti chiedi cosa puoi fare contro la maledizione dello spirito, ma sfortunatamente non ci sono rimedi. Finché non troverai qualcuno in grado di liberarti dal sortilegio, la tua Resistenza sarà notevolmente indebolita. Ogni volta che perdi punti di Resistenza, per qualsiasi motivo tranne quando fai uso di incantesimi, devi ridurre di un ulteriore punto la tua Resistenza totale. È importante che cerchi il modo di sbarazzarti della maledizione: finché essa peserà su di te sarai più vulnerabile. Ora lascia la capanna e prosegui il cammino andando al [196](#196).
 
+![Dadi (pagina 93 del PDF)](images/p093-dice.png)
+
 ### 125
 
 Lasci Kristatanti e segui il tortuoso sentiero che procede su per le colline. Per tutta la mattinata attraversi un bosco di alberi contorti e nodosi, e infine giungi a una radura dove un altro sentiero si collega a questo. Un segnale, al bivio, indica che per andare a Dumphus devi proseguire diritto, mentre devi dirigerti ad ovest per Alianna.
@@ -1080,6 +1146,8 @@ Se malgrado ciò continui a correre vai al [24](#24), altrimenti puoi tornare in
 ### 129
 
 Il conducente è un simpaticone che preferisce viaggiare in compagnia piuttosto che starsene tutto solo. Guadagni 1 punto di Fortuna per aver trovato un passaggio. Per gran parte della mattinata viaggiate a passo d’uomo finché non raggiungete un campo dove il tuo compagno coltiva verdura. Si è diretto qui per raccoglierne un po’. Puoi offrirti di aiutarlo per un’ora o due in cambio della sua gentilezza (vai al [173](#173)) oppure puoi congedarti e proseguire per la tua strada (vai al [46](#46)).
+
+![Dadi (pagina 95 del PDF)](images/p095-dice.png)
 
 ### 130
 
@@ -1120,6 +1188,8 @@ Se sei fortunato vai all’[89](#89); se sei sfortunato o preferisci non tentare
 In questa locanda un buon pasto costa 3 Pezzi d’Oro e una camera altrettanto. Se hai abbastanza denaro puoi mangiare: il menù comprende brodo di volpe delle colline guarnito con riso. Se durante il giorno non hai ancora mangiato guadagni 3 punti di Resistenza, solo 2 se questo non è il tuo primo pasto.
 
 Se desideri pernottare alla locanda vai al [115](#115), se non puoi permettertelo o se non vuoi spendere troppi soldi lascia il villaggio e cercati un posto dove passare la notte. Vai al [14](#14).
+
+![Dadi (pagina 97 del PDF)](images/p097-dice.png)
 
 ### 135
 
@@ -1164,6 +1234,8 @@ Oppure puoi restare in attesa di vedere cosa hanno intenzione di fare (vai al [1
 Rimani diligentemente sveglio per sorvegliare la porta, ma per tutta la notte non arriva nessuno. Perdi 2 punti di Resistenza per non aver dormito e altri 3 se ieri non hai mangiato.
 
 Vai al [222](#222).
+
+![Dadi (pagina 99 del PDF)](images/p099-dice.png)
 
 ### 141
 
@@ -1212,6 +1284,8 @@ Se hai con te una pagina di un Libro di Magia vai al [184](#184), altrimenti vai
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 101 del PDF)](images/p101-dice.png)
+
 ![Illustrazione](images/p102-illustration.png)
 
 ### 147
@@ -1219,6 +1293,8 @@ Se hai con te una pagina di un Libro di Magia vai al [184](#184), altrimenti vai
 La dolce pendenza si trasforma ben presto in una scarpata tanto ripida che nell’arco della mattinata sei costretto a fermarti più volte per riposarti. Alla fine arrivi in cima e puoi vedere che il sentiero conduce a un piccolo villaggio di capanne dall’aspetto rudimentale. Prosegui in questa direzione finché non lo raggiungi. Appena ti vedono, gli abitanti sono presi da un grande spavento e si affrettano a rientrare nelle loro abitazioni. Incontri un gruppetto di persone dall’aspetto triste e sconsolato: sono esseri piccoli e tozzi, e la loro pelle è rugosa come cuoio. Alcuni di loro sono senza braccia, altri riescono a malapena a trascinarsi sulle mani.
 
 Se vuoi parlare con loro vai al [61](#61); se preferisci continuare per la tua strada attraversando il villaggio vai al [220](#220).
+
+![Dadi (pagina 103 del PDF)](images/p103-dice.png)
 
 ### 148
 
@@ -1247,6 +1323,8 @@ Un po’ più in là, nel corridoio, senti un gemito e con la torcia fai luce su
 Vai al [195](#195).
 
 ![Ornamento](images/ornaments/ornament-09.png)
+
+![Dadi (pagina 105 del PDF)](images/p105-dice.png)
 
 ### 152
 
@@ -1284,6 +1362,8 @@ Se preferisci continuare vai al [210](#210).
 
 La capanna non è ammobiliata; un fuocherello sta ardendo al centro della stanza e una famiglia composta da tre persone sta addossata contro la parete più lontana dalla porta, tremante di paura. Tendi loro la mano in segno di amicizia (vai al [79](#79)) o fai un incantesimo?
 
+![Dadi (pagina 107 del PDF)](images/p107-dice.png)
+
 ![Illustrazione](images/p108-illustration.png)
 
 | GAK | FOF | RAN | FAM | DOC |
@@ -1303,6 +1383,8 @@ Vai al [231](#231).
 Implori la dea, e tra il fracasso delle macerie che crollano senti come uno scricchiolio: è la porta che si sta aprendo lentamente. Appena hai spazio a sufficienza ti infili tra i battenti proprio quando le pareti del tunnel crollano dietro di te facendo un gran baccano.
 
 Ritorna al bivio andando al [120](#120). Tieni presente che Libra può accorrere in tuo aiuto solo una volta nel corso del viaggio attraverso le colline Shamutanti, e che avendola invocata in questa occasione hai sfruttato l’unica possibilità di servirti della sua assistenza. Ciò significa che se la chiamerai nuovamente in tuo aiuto lei resterà sorda alle tue preghiere (cioè non avrai più il diritto di servirti di questa possibilità quando ti verrà offerta). Da qui a Kharé dovrai far conto esclusivamente su te stesso.
+
+![Dadi (pagina 109 del PDF)](images/p109-dice.png)
 
 ### 161
 
@@ -1350,6 +1432,8 @@ Se non conosci nessuna di queste formule o non intendi servirtene devi usare l�
 
 ![Ornamento](images/ornaments/ornament-10.png)
 
+![Dadi (pagina 111 del PDF)](images/p111-dice.png)
+
 ### 167
 
 Vai al [245](#245).
@@ -1380,6 +1464,8 @@ Tiri un sospiro di sollievo, ma non è ancora il momento di cantar vittoria; te 
 
 La creatura è una Minimite e si chiama Jann. Con fare amichevole ti dice che il villaggio che vedi in fondo al vallone si chiama Birritanti e che è il più grande delle colline Shamutanti. Birritanti è un posto accogliente e tutti i viaggiatori vi trascorrono almeno una notte, ma di conseguenza i prezzi sono un po’ più alti. La Minimite vorrebbe venire con te: la autorizzi ad appollaiarsi sulla tua spalla e riprendi il sentiero che porta a Birritanti (vai al [111](#111)) o le dici che preferisci proseguire per conto tuo (vai al [37](#37))?
 
+![Dadi (pagina 113 del PDF)](images/p113-dice.png)
+
 ![Illustrazione](images/p114-illustration.png)
 
 ### 172
@@ -1395,6 +1481,8 @@ Ti ringrazia dell’aiuto e per ripagarti ti offre della verdura (l’equivalent
 ### 174
 
 Segui il corridoio per un breve tratto finché non arrivi ad una porta: cerchi di aprirla (vai al [130](#130)) o ritorni all’incrocio e prendi l’altro passaggio (vai al [151](#151))?
+
+![Dadi (pagina 115 del PDF)](images/p115-dice.png)
 
 ### 175
 
@@ -1426,6 +1514,8 @@ Il sentiero attraversa una zona cespugliosa; la campagna è deserta e un silenzi
 
 ![Ornamento](images/ornaments/ornament-01.png)
 
+![Dadi (pagina 117 del PDF)](images/p117-dice.png)
+
 ### 179
 
 Ti rendi conto che se continuerai ad ascoltare questa musica per altri cinque minuti ben presto sprofonderai nel sonno, ma la melodia ha un effetto talmente riposante che non riesci a resistere e ti addormenti.
@@ -1448,6 +1538,8 @@ Cosa gli dai? Se possiedi un’ascia vai al numero inciso sul manico; se non ce 
 
 Vai al [29](#29).
 
+![Dadi (pagina 119 del PDF)](images/p119-dice.png)
+
 ![Illustrazione](images/p120-illustration.png)
 
 ### 183
@@ -1460,6 +1552,8 @@ Stai ancora pensando da che parte andare quando senti un debole lamento che prov
 > possiede solo la chiave della libertà.
 
 Neanche il vecchio conosce esattamente il significato della quartina, ma sa che gli Elvin sono particolarmente interessati alla chiave in questione. Ti fa un altro dono, l’unica cosa che possiede: è una pagina di un Libro di Magia (la pag. 102) che contiene solo una parte di un incantesimo: a prima vista sembra trattarsi di una formula che permette di sbarazzarsi delle persone importune. A questo punto il vecchio ti saluta e si rimette in cammino verso Cantopani. Prendi il sentiero alto che porta sulle colline (vai al [157](#157)) o quello basso che costeggia la valle (vai al [164](#164))? Altrimenti puoi andare a vedere cosa sta succedendo vicino a degli alberi dai quali proviene un ronzio (vai al [200](#200)).
+
+![Dadi (pagina 121 del PDF)](images/p121-dice.png)
 
 ### 184
 
@@ -1489,6 +1583,8 @@ Ti chiede di risparmiargli la vita, e quando si accorge che non intendi ammazzar
 
 Prosegui andando al [212](#212).
 
+![Dadi (pagina 123 del PDF)](images/p123-dice.png)
+
 ### 188
 
 È già quasi buio; devi decidere se accamparti per la notte (vai al [108](#108)) o se continuare senza riposarti (vai al [49](#49)).
@@ -1513,6 +1609,8 @@ Ti metti a chiacchierare con lui e gli racconti che stai andando a Kharé. Allor
 
 Ti siedi e mormori un vago commento sulla percorribilità delle strade in questo periodo dell’anno e l’uomo borbotta qualcosa di simile. A poco a poco il silenzio lascia spazio a una conservazione più animata che comprende svariati argomenti. Apprendi che il tuo interlocutore è un coltivatore, e che le sue terre sono nei sobborghi del villaggio. È a conoscenza di tutto ciò che avviene a Kristatanti e ha anche sentito parlare della scomparsa della Corona dei Re, ma gli affari del mondo non lo interessano più di tanto. Gli parli un po’ di te, poi vi mettete a raccontare barzellette sui Goblin e ridete di cuore. A un certo punto l’uomo si alza per congedarsi e ti dice: «Ci sono due strade che portano a Kharé, straniero. Una conduce all’abitazione di Alianna, ma devi fare affidamento su tutta la tua presenza di spirito, se lei è in casa; l’altro sentiero attraversa le colline e porta, a Lea-KI, il dominio dei giganti. Che la fortuna di Sidla ti accompagni durante il viaggio» Ti porge un frutto a forma di mela e aggiunge: «Prendi questo, forse potrà aiutarti». Si tratta di una Bomba, un frutto molto nutriente che proviene dalle sue terre. Quando lo mangerai alla fine di un pasto normale ti farà raddoppiare i punti di Resistenza guadagnati. Lo ringrazi e gli auguri la buona notte. l’incontro ti fa guadagnare 2 punti di Fortuna. È il momento di decidere se passare la notte alla locanda (vai al [211](#211)) o se mettersi a vagare nel bosco in cerca di un letto di fortuna (vai al [62](#62)).
 
+![Dadi (pagina 125 del PDF)](images/p125-dice.png)
+
 ![Ornamento](images/ornaments/ornament-08.png)
 
 ### 193
@@ -1528,6 +1626,8 @@ La lama di questa spada è particolarmente affilata, e quando la usi ogni colpo 
 Vai al [75](#75).
 
 ![Ornamento](images/ornaments/ornament-11.png)
+
+![Dadi (pagina 127 del PDF)](images/p127-dice.png)
 
 ![Illustrazione](images/p128-illustration.png)
 
@@ -1548,6 +1648,8 @@ Vai al [231](#231).
 ### 197
 
 Ti guardi attorno ma è troppo buio per riuscire a vedere qualcosa. Gli Svinn ti gettano una torcia e un acciarino; la accendi e ti accorgi di essere in una grande caverna che presenta due uscite: prendi il passaggio di destra (vai al [3](#3)) o quello di sinistra (vai al [16](#16))?
+
+![Dadi (pagina 129 del PDF)](images/p129-dice.png)
 
 ### 198
 
@@ -1578,6 +1680,8 @@ Il lavoro è sgradevole; ti danno da mangiare (guadagni 2 punti di Resistenza), 
 Altrimenti vai al [263](#263).
 
 ![Ornamento](images/ornaments/ornament-10.png)
+
+![Dadi (pagina 131 del PDF)](images/p131-dice.png)
 
 ### 202
 
@@ -1617,6 +1721,8 @@ Sei circondato da cadaveri di serpenti; la fortuna non ti ha ancora abbandonato,
 
 ![Ornamento](images/ornaments/ornament-09.png)
 
+![Dadi (pagina 133 del PDF)](images/p133-dice.png)
+
 ![Illustrazione](images/p134-illustration.png)
 
 ### 207
@@ -1636,6 +1742,8 @@ Se vinci vai al [265](#265), oppure prova con uno di questi incantesimi:
 Puoi lasciare il villaggio prendendo due sentieri. Uno sale verso le colline: se desideri prendere questo vai al [147](#147); l’altro scende verso un bosco: se prendi quest’altro vai al [127](#127).
 
 ![Ornamento](images/ornaments/ornament-05.png)
+
+![Dadi (pagina 135 del PDF)](images/p135-dice.png)
 
 ### 209
 
@@ -1675,6 +1783,8 @@ Vai al [100](#100).
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 137 del PDF)](images/p137-dice.png)
+
 ### 216
 
 Le creature sono degli Elvin, dei piccoli esseri con sembianze umane, rinomati per le loro bricconate. Vivono in un villaggio nei pressi del fiume e passano gran parte del tempo a fare scherzi a tutti quelli che incontrano. Di tanto in tanto spariscono e, mentre li cerchi, riappaiono improvvisamente per innervosirti e spaventarti. Inoltre hanno la facoltà di diventare incandescenti e uno dei loro scherzi preferiti è quello di saltarti addosso facendoti cadere.
@@ -1709,6 +1819,8 @@ Vai al [232](#232).
 
 ![Ornamento](images/ornaments/ornament-03.png)
 
+![Dadi (pagina 139 del PDF)](images/p139-dice.png)
+
 ![Illustrazione](images/p140-illustration.png)
 
 ### 220
@@ -1722,6 +1834,8 @@ Dopo un po’ ti fermi e ti stedi su una roccia per riposarti. Il sentiero scend
 ### 221
 
 La grotta non è molto profonda e sembra essere vuota. Il pavimento è ricoperto di piccoli cristalli e di macerie, tra le quali trovi un’enorme sedia rotta, una rete lavorata a grandi maglie e un cranio umano di grosse dimensioni. Giungi alla conclusione che le grotte siano abitate da giganti. Puoi prenderti gli oggetti (o parte di essi) che trovi per terra, ma se vuo. portarti via la sedia devi privarti di tutte le tue cose (tranne che dell’arma) poiché è talmente grande che non riesci a trasportarla assieme a qualcos’altro. Ora puoi lasciare questa grotta e dirigerti nell’altra (vai al [207](#207)) o puoi abbandonare le cave e riprendere il cammino (vai al [250](#250)).
+
+![Dadi (pagina 141 del PDF)](images/p141-dice.png)
 
 ### 222
 
@@ -1751,6 +1865,8 @@ Lasciando il villaggio incontri un mendicante cieco che sta seduto per terra app
 
 Se accetti la sua offerta vai al [129](#129); se rifiuti e preferisci dare al cieco 1 Pezzo d’Oro vai al [244](#244).
 
+![Dadi (pagina 143 del PDF)](images/p143-dice.png)
+
 ### 227
 
 Sfoderi l’arma e combatti:
@@ -1779,6 +1895,8 @@ Entri nella taverna e chiami il padrone, e Glandragor in persona ti viene incont
 
 Se sei disposto a pagare bevi la birra e fermati a parlare con lui (vai al [191](#191)); se hai qualcosa per lui vai al [182](#182); se non puoi permetterti la birra vai al [92](#92).
 
+![Dadi (pagina 145 del PDF)](images/p145-dice.png)
+
 ![Illustrazione](images/p146-illustration.png)
 
 ### 231
@@ -1794,6 +1912,8 @@ Se non desideri ricorrere alla magia vai all’[85](#85).
 ### 232
 
 È pomeriggio inoltrato quando raggiungi il ciglio di una collina da dove puoi vedere il villaggio sottostante. Il sentiero attraversa Torrepani e tu non puoi far altro che proseguire in questa direzione. Torrepani è abitato dagli Svinn, un popolo di uomini-orca dall’aspetto poco rassicurante. Mentre entri nel villaggio rimani sorpreso dall’atmosfera di desolazione che regna tutt’intorno: gli Svinn non si curano nemmeno di te; ti siedi su un tronco posto al centro del villaggio, da dove puoi liberamente osservare le creature che ti passano davanti con aria disperata. Ti dirigi alla locanda per passarci la notte (vai al [267](#267)) o cerchi di fare amicizia con gli abitanti (vai al [282](#282))?
+
+![Dadi (pagina 147 del PDF)](images/p147-dice.png)
 
 ### 233
 
@@ -1820,6 +1940,8 @@ Se prendi in considerazione il suo consiglio vai al [243](#243); se ti rimetti i
 ### 236
 
 Tenta la Fortuna: se sei fortunato vai al [118](#118); se sei sfortunato vai al [223](#223).
+
+![Dadi (pagina 149 del PDF)](images/p149-dice.png)
 
 ![Ornamento](images/ornaments/ornament-10.png)
 
@@ -1863,6 +1985,8 @@ Se sfoderi l’arma vai al [2](#2); se preferisci servirti della magia vai al [2
 
 Più tardi due Cacciatori di ’Teste tornano indietro e ti fanno uscire dalla gabbia, ti legano mani e piedi e ti portano di peso verso il pentolone fumante. Ricevi un colpo sulla testa e perdi conoscenza. Non ti sveglierai mai più, ma fornirai agli omiciattoli un bel piatto di carne fresca...
 
+![Dadi (pagina 151 del PDF)](images/p151-dice.png)
+
 ![Illustrazione](images/p152-illustration.png)
 
 ### 243
@@ -1874,6 +1998,8 @@ La vecchia ti dice di entrare e ti invita a sederti. Vive da sola nel bosco e ch
 Gli getti 1 Pezzo d’Oro. «Sei gentile straniero» ti dice il mendicante tastando la moneta. «Ma è 1 Pezzo d’Oro!» riprende. «Sei stato molto gentile nei riguardi di un povero mendicante cieco. Una tale generosità merita una ricompensa». Infila lla mano in tasca e ti porge una chiave di rame insistendo perché la accetti. «Anni fa vivevo a Kharé» ti dice, «facevo il guardiano nella prigione locale. Ma Kharé è una città infausta, abitata da gente di tutti i tipi. Una volta arrivato laggiù guardati dagli Occhi Rossi o farai la mia stessa fine e sarai costretto a mendicare per il resto dei tuoi giorni. Inoltre gli abitanti di Kharé sono diffidenti nei confronti degli stranieri: se le guardie dovessero metterti in prigione questa chiave potrà esserti utile». La chiave porta impresso il numero 206. Ringrazi il mendicante e riprendi il cammino.
 
 Vai al [58](#58).
+
+![Dadi (pagina 153 del PDF)](images/p153-dice.png)
 
 ### 245
 
@@ -1911,6 +2037,8 @@ Lasci Lea-Ki, il regno dei giganti delle colline, e triprendi il cammino. Ormai 
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 155 del PDF)](images/p155-dice.png)
+
 ### 251
 
 La scatola è vuota, ma mentre ci guardi dentro una nuvola di fumo si alza e a poco a poco prende la forma di un viso magro che rassomiglia a quello di un elfo. Contempli meravigliato questa apparizione: lo strano viso apre un occhio e penetrandoti la mente con lo sguardo ti rende incapace di muoverti. «Straniero» dice, «tu scherzi col fuoco. Ti misuri con forze di cui non sai nulla. Io sono al corrente della tua missione e so anche che non tiuscirai a portarla a termine». Ti servi di un incantesimo?
@@ -1941,6 +2069,8 @@ Temendo che tutta questa agitazione attiri l’attenzione di qualche creatura, s
 
 ![Ornamento](images/ornaments/ornament-06.png)
 
+![Dadi (pagina 157 del PDF)](images/p157-dice.png)
+
 ![Illustrazione](images/p158-illustration.png)
 
 ### 255
@@ -1956,6 +2086,8 @@ Il mostro emette un feroce ruggito e si china per prenderti in mano. Non riesci 
 In questa locanda puoi trovare un piatto caldo a un prezzo ragionevole; se ti fermi a mangiare paga 1 Pezzo d’Oro. Inoltre puoi comprare pane e formaggio di capra da portarti dietro durante il viaggio; in cambio di 2 Pezzi d’Oro puoi acquistarne una quantità equivalente a due pasti. Se ti siedi e mangi vai al [116](#116); se fai provviste o ti rimetti In cammino senza comprare niente vai al [131](#131).
 
 ![Ornamento](images/ornaments/ornament-02.png)
+
+![Dadi (pagina 159 del PDF)](images/p159-dice.png)
 
 ### 258
 
@@ -1982,6 +2114,8 @@ Il livello dell’acqua sale rapidamente e ti porta in alto, quasi fino a toccar
 Mentre stai ancora slacciandoti lo zaino uno dei banditi te lo strappa di mano, e l’altro si precipita su di te; ti dà un colpo con l’impugnatura della spada e ti fa cadere a terra. I banditi si prendono tutti i tuoi averi; perdi 2 punti di Resistenza. Si sono impossessati di tutto ciò che avevi nello zaino, compresi oro e provviste, ma non si sono presi la spada. Infine riesci ad alzarti e ti rimetti in marcia.
 
 Vai al [131](#131).
+
+![Dadi (pagina 161 del PDF)](images/p161-dice.png)
 
 ### 262
 
@@ -2021,6 +2155,8 @@ Dopo il combattimento sei esausto, e per riprendere fiato esamini il cadavere de
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 163 del PDF)](images/p163-dice.png)
+
 ![Illustrazione](images/p164-illustration.png)
 
 ### 266
@@ -2034,6 +2170,8 @@ In questa locanda un piatto caldo costa 3 Pezzi d’Oro. Se puoi permettertelo f
 Se dormi qui vai all’[8](#8); se preferisci lasciare il villaggio e cercarti un letto di fortuna vai al [35](#35).
 
 ![Ornamento](images/ornaments/ornament-06.png)
+
+![Dadi (pagina 165 del PDF)](images/p165-dice.png)
 
 ### 268
 
@@ -2079,6 +2217,8 @@ Stappi la bottiglia e la annusi. Pfui! L’odore acre di succo di mirtillo ti fa
 
 Vai al [126](#126).
 
+![Dadi (pagina 167 del PDF)](images/p167-dice.png)
+
 ### 275
 
 Con un movimento secco ritrai il braccio, e mentre lo fai qualcosa prende forma davanti ai tuoi occhi: ti trovi di fronte un enorme serpente a due code che emette un sibilo minaccioso. Una delle sue code è attorcigliata attorno al tuo braccio. Che incantesimo usi?
@@ -2113,6 +2253,8 @@ Vai al [54](#54).
 
 ![Ornamento](images/ornaments/ornament-03.png)
 
+![Dadi (pagina 169 del PDF)](images/p169-dice.png)
+
 ![Illustrazione](images/p170-illustration.png)
 
 ### 279
@@ -2133,6 +2275,8 @@ Se hai esaminato solo uno o due degli oggetti che ti sono stati offerti puoi sce
 - Il gioiello — Vai al [60](#60)
 
 ![Ornamento](images/ornaments/ornament-09.png)
+
+![Dadi (pagina 171 del PDF)](images/p171-dice.png)
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
@@ -2159,6 +2303,8 @@ Vai al [31](#31).
 Il pane non è particolarmente buono, ma è ugualmente nutriente. Puoi mangiarne l’equivalente di un pasto guadagnando 2 punti di Resistenza.
 
 Poi vai al [250](#250).
+
+![Dadi (pagina 173 del PDF)](images/p173-dice.png)
 
 ### 285
 
@@ -2212,6 +2358,8 @@ Perdi 2 punti di Resistenza. Guardi intensamente una grande pietra che si trova 
 
 Vai al [196](#196).
 
+![Dadi (pagina 175 del PDF)](images/p175-dice.png)
+
 ### 293
 
 Perdi 5 punti di Resistenza. Questo incantesimo non esiste.
@@ -2248,6 +2396,8 @@ Perdi 2 punti di Resistenza. Pronunci la formula e aspetti che faccia effetto. B
 
 Perdi 1 punto di Resistenza. Hai con te del succo di mirtillo? Se non ce l’hai devi tornare al [158](#158) e fare un’altra scelta. Se invece ce l’hai pronunci la formula e aspergi il succo incantato sugli uomini del villaggio. In un primo momento sembra che provochi delle scottature, ma ben presto la pozione medicinale fa effetto. Questo villaggio è infestato dalla peste e tutti gli abitanti soffrono di questa malattia. Hai appena guarito una famiglia, che per dimostrarti la sua gratitudine si inginocchia ai tuoi piedi. Parli un po’ con loro e ricevi un importante avvertimento: «Stai attento ai fiori di Loto Nero». Qualche istante più tardi ti rimetti in cammino andando al [220](#220).
 
+![Dadi (pagina 177 del PDF)](images/p177-dice.png)
+
 ### 300
 
 Perdi 1 punto di Resistenza. Pronunci la formula ma non succede niente.
@@ -2280,6 +2430,8 @@ Perdi 4 punti di Resistenza. Pronunci la formula e aspetti che il lampo di luce 
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 179 del PDF)](images/p179-dice.png)
+
 ![Illustrazione](images/p180-illustration.png)
 
 ### 306
@@ -2297,6 +2449,8 @@ Stai cercando disperatamente di far funzionare l’incantesimo quando il mostro 
 Perdi 1 punto di Resistenza. Possiedi un flauto di bambù? Se non ce l’hai non dovresti trovarti a questo paragrafo: i banditi ti attaccano e ti fanno perdere altri 3 punti di Resistenza. Torna al [104](#104). Se invece hai il flauto in questione lo estrai dallo zaino, pronunci la formula e ti metti a suonare. Le facce dei banditi assumono urn’espressione di stupore quando si accorgono che le loro gambe si mettono a scattare a tempo di musica e che non riescono a controllarle. Depositano le spade e in men che non si dica si esibiscono davanti ai tuoi occhi in un’allegra danza. Suonando più forte li riconduci al villaggio e mentre stanno ancora ballando ti rimetti in cammino.
 
 Vai al [131](#131).
+
+![Dadi (pagina 181 del PDF)](images/p181-dice.png)
 
 ### 309
 
@@ -2346,6 +2500,8 @@ Vai al [196](#196).
 
 ![Ornamento](images/ornaments/ornament-08.png)
 
+![Dadi (pagina 183 del PDF)](images/p183-dice.png)
+
 ### 317
 
 Perdi 4 punti di Resistenza. Pronunci la formula e la sentinella ti guarda con un’espressione confusa; fa un passo avanti e dà un calcio all’asta dell’alabarda che gli sfugge di mano. Imprecando si china a raccogliere l’arma, che però gli scappa nuovamente di mano. Finché resterà sotto l’effetto di questo incantesimo la sentinella combatterà con questo punteggio:
@@ -2388,6 +2544,8 @@ Perdi 5 punti di Resistenza. Pronunci la formula, ma non succede niente. Sei inc
 
 Perdi 4 punti di Resistenza. Fai appena in tempo a pronunciare la formula: il muro invisibile che hai creato blocca il passaggio e l’enorme masso lo urta violentemente facendo tremare l’intera caverna, rimbalza sulla barriera da te innalzata e riprende a rotolare nella direzione opposta, risalendo il tunnel. Puoi proseguire sia ritornando al bivio e prendendo l’altro passaggio (vai al [63](#63)) che ritornando alla caverna principale e prendendo l’altro passaggio (vai al [16](#16)).
 
+![Dadi (pagina 185 del PDF)](images/p185-dice.png)
+
 ### 324
 
 Perdi 1 punto di Resistenza. Non puoi servirti di questo incantesimo poiché non possiedi il corno del vento necessario per realizzarlo.
@@ -2421,6 +2579,8 @@ Perdi 1 punto di Resistenza. Cerchi invano di far funzionare l’incantesimo ma 
 Perdi 1 punto di Resistenza. L’incantesimo non fa effetto poiché non possiedi il medaglione tempestato di pietre preziose necessario per realizzarlo. Cadi nella fossa e vai al [277](#277) dove ti verrà detto di tirare i dadi. Poiché hai tentato invano di pronunciare una formula che non eri in grado di realizzare dovrai aggiungere 3 punti al numero uscito.
 
 ![Ornamento](images/ornaments/ornament-02.png)
+
+![Dadi (pagina 187 del PDF)](images/p187-dice.png)
 
 ![Ornamento](images/ornaments/ornament-05.png)
 
@@ -2476,6 +2636,8 @@ Perdi 4 punti di Resistenza. Pronunci la formula e il Gigante lascia cadere a te
 
 Se vinci vai al [265](#265).
 
+![Dadi (pagina 189 del PDF)](images/p189-dice.png)
+
 ### 339
 
 Perdi 1 punto di Resistenza. Possiedi un flauto di bambù? Se non ce l’hai il Golem di Legno ti attacca e ti fa perdere 2 punti di Resistenza. Torna all’[87](#87) e fai un’altra scelta. Se hai un flauto di bambù estrailo dallo zaino, pronuncia la formula e mettiti a suonare. Il Golem si ferma e ti guarda in modo strano; scrolla le spalle e comincia a tremare. Poi si guarda intorno e una delle sue gambe inizia a contrarsi. Incapace di controllarsi fa un balzo in avanti, poi uno all’indietro e si alza sulle punte dei piedi. Non riesce a capire cosa gli stia succedendo, ma non può far altro che esibirsi in un allegro balletto davanti ai tuoi occhi. Continui a suonare, ma intanto indietreggi verso la porta.
@@ -2519,6 +2681,8 @@ Perdi 4 punti di Resistenza. Pronunci la formula e fai apparire nel palmo della 
 Vai al [420](#420) per finirla.
 
 ![Ornamento](images/ornaments/ornament-02.png)
+
+![Dadi (pagina 191 del PDF)](images/p191-dice.png)
 
 ### 347
 
@@ -2564,6 +2728,8 @@ Vai al [218](#218).
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 193 del PDF)](images/p193-dice.png)
+
 ![Illustrazione](images/p194-illustration.png)
 
 ### 354
@@ -2583,6 +2749,8 @@ Vai al [137](#137).
 Perdi 2 punti di Resistenza. Pronunci la formula e cominci immediatamente ad ingrandirti, e dopo qualche istante sei diventato tre volte più grande del normale. L’Elvin ti guarda con stupore ed è esitante: non sa decidere se è il caso di combattere o se è meglio fuggire. "Tenta la Fortuna: se sei fortunato la creatura vola verso il bosco seguita dai suoi compagni. Allora ti sdrai e ti rimetti a dormire: vai al [148](#148). Se sei sfortunato l’Elvin decide di combattere. Vai al [203](#203) per affrontarlo, ma grazie alla tua attuale dimensione puoi raddoppiare la tua Abilità durante tutto il combattimento.
 
 ![Ornamento](images/ornaments/ornament-02.png)
+
+![Dadi (pagina 195 del PDF)](images/p195-dice.png)
 
 ### 357
 
@@ -2625,6 +2793,8 @@ Perdi 1 punto di Resistenza. Non puoi servirti di questa formula poiché non pos
 
 Torna al [99](#99), ma questa volta devi combattere.
 
+![Dadi (pagina 197 del PDF)](images/p197-dice.png)
+
 ### 364
 
 Prima che la Manticora ti salti addosso puoi pronunciare una delle seguenti formule d’attacco:
@@ -2663,6 +2833,8 @@ Possiedi dei denti di Goblin? In questo caso gettane per terra quanti vuoi e pro
 - **Goblin** — Abilità 5, Resistenza 5
 
 Ogni volta che la Manticora ferisce un Goblin tira un dado: se fai 5 o 6 viene punto dalla sua coda avvelenata e muore; se fai da 1 a 4 la Manticora gli infligge un colpo normale. Se i tuoi Goblin vincono vai al [456](#456), ma se la Manticora riesce a sconfiggerli tutti puoi terminare tu il combattimento usando la spada (vai al [227](#227)) o servendoti di un altro incantesimo (vai al [420](#420)).
+
+![Dadi (pagina 199 del PDF)](images/p199-dice.png)
 
 ### 370
 
@@ -2705,6 +2877,8 @@ Perdi 2 punti di Resistenza. Pronunci la formula e aspetti che faccia effetto. L
 Perdi 5 punti di Resistenza. Questo incantesimo non esiste e gli Elvin non sono per nulla impressionati dai tuoi inutili tentativi di farlo funzionare. Ti legano di nuovo le mani, ma questa volta stringono più forte fino a farti male.
 
 Vai al [218](#218).
+
+![Dadi (pagina 201 del PDF)](images/p201-dice.png)
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
@@ -2756,6 +2930,8 @@ Torna all’[87](#87) e combattilo tenendo presente che durante i primi 4 scontr
 
 Perdi 1 punto di Resistenza. Pronunci la formula e aspetti, ma non succede niente. Non puoi servirti di questo incantesimo se non possiedi l’anello di perle necessario per realizzarlo. Il Gigante della collina ti osserva, poi brandisce la clava e ti infligge un colpo al fianco nonostante ti sia schivato per evitarlo. Perdi altri 2 punti di Resistenza e vai al [256](#256).
 
+![Dadi (pagina 203 del PDF)](images/p203-dice.png)
+
 ### 385
 
 Perdi 1 punto di Resistenza. Non puoi servirti di questo incantesimo poiché non possiedi la maschera nera necessaria per realizzarlo.
@@ -2790,6 +2966,8 @@ Gli ordini di attaccare la Manticora e lui si volge 1mmediatamente verso la best
 Ogni volta che la Manticora ferisce il Gigante devi tirare un dado: se esce 5 o 6 il Gigante viene punto dal pungiglione che si trova sulla coda della bestiaccia e perde 6 punti di Resistenza; se il numero uscito va da 1 a 4 il Gigante riceve un colpo normale.
 
 Se vince il Gigante vai al [456](#456); se la Manticora lo batte puoi finire tu il combattimento (vai al [227](#227)) o puoi ricorrere nuovamente alla magia (vai al [420](#420)).
+
+![Dadi (pagina 205 del PDF)](images/p205-dice.png)
 
 ![Ornamento](images/ornaments/ornament-09.png)
 
@@ -2827,6 +3005,8 @@ Perdi 5 punti di Resistenza. Questo incantesimo non esiste.
 
 Torna al [364](#364) e fai un’altra scelta.
 
+![Dadi (pagina 207 del PDF)](images/p207-dice.png)
+
 ### 396
 
 Perdi 5 punti di Resistenza. Questo incantesimo non esiste.
@@ -2863,6 +3043,8 @@ Vai al [196](#196).
 
 ![Ornamento](images/ornaments/ornament-05.png)
 
+![Dadi (pagina 209 del PDF)](images/p209-dice.png)
+
 ### 402
 
 Perdi 1 punto di Resistenza. Non puoi servirti di questo incantesimo poiché non possiedi la parrucca verde necessaria per realizzarlo. Mentre cerchi di pronunciare la formula la bestia ti salta addosso, ed affondandoti i denti nell’avambraccio ti fa perdere altri 3 punti di Resistenza. A questo punto non ti resta altro che sfoderare l’arma e combattere.
@@ -2897,6 +3079,8 @@ Vai al [112](#112).
 
 ![Ornamento](images/ornaments/ornament-12.png)
 
+![Dadi (pagina 211 del PDF)](images/p211-dice.png)
+
 ![Illustrazione](images/p212-illustration.png)
 
 ### 407
@@ -2917,6 +3101,8 @@ Vai al [7](#7).
 ### 409
 
 Perdi 2 punti di Resistenza. Pronunci la formula e ti concentri sulla serratura, Uno scatto ti avverte che il meccanismo si è messo in moto; infatti, dopo qualche istante, il chiavistello si muove e riesci ad aprire la gabbia. La donna ti ringrazia e intende ripagarti per il tuo aiuto. Preferisci un oggetto magico (vai al [248](#248)) o qualcosa di utile in combattimento (vai al [122](#122))?
+
+![Dadi (pagina 213 del PDF)](images/p213-dice.png)
 
 ### 410
 
@@ -3010,6 +3196,8 @@ Perdi 2 punti di Resistenza. Pronunci la formula e senti dentro di te una voce c
 
 Perdi 2 punti di Resistenza. Cadi nel fossato, ma il tuo corpo ondeggia in aria per rallentare la caduta. Vai al [277](#277) dove ti verrà detto di tirare un dado: grazie a questo incantesimo puoi sottrarre 3 dal numero uscito e puoi ignorare la penalizzazione prevista in caso di doppio 6.
 
+![Dadi (pagina 217 del PDF)](images/p217-dice.png)
+
 ![Illustrazione](images/p218-illustration.png)
 
 ### 425
@@ -3031,6 +3219,8 @@ Vai al [94](#94).
 Perdi 5 punti di Resistenza. Questo incantesimo non esiste.
 
 Torna al [166](#166) e fai un’altra scelta.
+
+![Dadi (pagina 219 del PDF)](images/p219-dice.png)
 
 ### 428
 
@@ -3126,6 +3316,8 @@ Perdi 5 punti di Resistenza. Questo incantesimo non esiste.
 
 Vai al [64](#64).
 
+![Dadi (pagina 223 del PDF)](images/p223-dice.png)
+
 ### 446
 
 Perdi 5 punti di Resistenza. Sfortunatamente questo incantesimo non esiste; hai perso troppo tempo per pronunciare la formula e di conseguenza non te ne resta altro per fuggire. Il masso ti schiaccia e ti uccide. Il tuo viaggio è terminato...
@@ -3149,6 +3341,8 @@ Perdi 4 punti di Resistenza. Il mostro si ferma e gli ordini di tornare nel bosc
 Perdi 2 punti di Resistenza. Aspetti che l’incantesimo faccia effetto: senti dentro di te una voce misteriosa che ti dice che è più prudente evitare la porta e lasciare la miniera. Se desideri seguire il consiglio vai al [144](#144); se preferisci proseguire cercando di aprire la porta torna al [268](#268) e fai un’altra scelta.
 
 ![Ornamento](images/ornaments/ornament-11.png)
+
+![Dadi (pagina 225 del PDF)](images/p225-dice.png)
 
 ### 450
 
@@ -3190,6 +3384,8 @@ Vai al [196](#196).
 
 ![Ornamento](images/ornaments/ornament-02.png)
 
+![Dadi (pagina 227 del PDF)](images/p227-dice.png)
+
 ![Illustrazione](images/p228-illustration.png)
 
 ### 456
@@ -3199,6 +3395,8 @@ Lasci la tana della Manticora e segui il passaggio verso una fonte di luce. Come
 Lo ringrazi e lasci Torrepani; ti sei fatto molti amici qui, e puoi aumentare di 1 punto la tua Fortuna iniziale. Ben presto il sentiero scende dalle colline Shamutanti e attraversa delle risaie.
 
 Da lontano scorgi le alte mura del porto di Kharé, la prossima tappa della tua ricerca...
+
+![Dadi (pagina 229 del PDF)](images/p229-dice.png)
 
 ## LIBRO DELLA MAGIA
 

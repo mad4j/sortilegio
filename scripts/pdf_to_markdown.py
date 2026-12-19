@@ -4,7 +4,7 @@
 Il PDF contiene solo immagini: lo script esegue OCR (Tesseract, lingua italiana),
 ricostruisce paragrafi, tabelle e riferimenti incrociati («vai al 178» diventa un
 link al paragrafo 178), estrae le illustrazioni ritagliandole e raddrizzandole,
-ricuce le illustrazioni a doppia pagina (mappa, foglio d'avventura) e scarta i
+ricuce le illustrazioni a doppia pagina (mappa, foglio d'avventura) e conserva i
 dadi stampati a pie' di pagina.
 
 Dipendenze: pymupdf, pillow, numpy, scipy (vedi scripts/requirements.txt) e il
@@ -94,7 +94,7 @@ class Line:
 
 @dataclass
 class Figure:
-    role: str  # illustration | ornament | spread | table | cover
+    role: str  # illustration | ornament | spread | table | cover | dice
     page: int  # 1-based
     y: float
     ops: list[str]
@@ -579,6 +579,21 @@ def ocr_table(ctx: Ctx, gray: np.ndarray, ink: np.ndarray, box, S: float, name: 
     return rows
 
 
+def dice_figure(ink: np.ndarray, dice: list, page_no: int, S: float, out: Path) -> Figure | None:
+    if not dice:
+        return None
+    margin = max(1, int(4 * S))
+    x0 = max(0, min(b[0] for b in dice) - margin)
+    y0 = max(0, min(b[1] for b in dice) - margin)
+    x1 = min(ink.shape[1], max(b[2] for b in dice) + margin)
+    y1 = min(ink.shape[0], max(b[3] for b in dice) + margin)
+    name = f"images/p{page_no:03d}-dice.png"
+    if not (out / name).is_file():
+        save_ink(ink[y0:y1, x0:x1], out / name)
+    return Figure("dice", page_no, ink.shape[0], ["dadi a fondo pagina"], file=name,
+                  width=x1 - x0, height=y1 - y0, alt=f"Dadi (pagina {page_no} del PDF)")
+
+
 def process_page(ctx: Ctx, idx: int) -> PageResult:
     doc = thread_doc(ctx.pdf)
     page_no = idx + 1
@@ -645,6 +660,10 @@ def process_page(ctx: Ctx, idx: int) -> PageResult:
             save_ink(fig_ink, ctx.out / fig.file)
         else:
             fig.ink = fig_ink  # deduplicato più tardi, in ordine di pagina
+        res.figures.append(fig)
+
+    fig = dice_figure(ink, dice, page_no, S, ctx.out)
+    if fig:
         res.figures.append(fig)
 
     masked = gray.copy()
@@ -971,6 +990,23 @@ def defer_midsection_images(blocks: list[Block]) -> list[Block]:
     return out
 
 
+def add_spread_headings(blocks: list[Block]) -> list[Block]:
+    titles = [title for b in blocks if b.kind == "index" for (title,) in b.rows
+              if re.match(r"\s*(mappa|foglio|scheda)\b", title, re.I)]
+    headings = {slugify(b.text) for b in blocks if b.kind in ("h2", "h3")}
+    spreads = [b for b in blocks[:next((i for i, b in enumerate(blocks) if b.kind == "section"), len(blocks))]
+               if b.kind == "image" and b.figure and b.figure.role == "spread"]
+    if not titles or len(titles) != len(spreads):
+        return blocks
+    titles_by_spread = {id(b): title for b, title in zip(spreads, titles) if slugify(title) not in headings}
+    result = []
+    for b in blocks:
+        if id(b) in titles_by_spread:
+            result.append(Block("h2", text=titles_by_spread[id(b)], page=b.page))
+        result.append(b)
+    return result
+
+
 def slugify(title: str) -> str:
     s = title.lower()
     s = re.sub(r"[^\w\- ]", "", s)
@@ -1131,13 +1167,15 @@ def main() -> None:
     ap.add_argument("--reuse-ocr", action="store_true", help="riusa i risultati di OCR e ritaglio dell'esecuzione precedente (utile per rifinire il layout)")
     args = ap.parse_args()
 
-    tess = find_tesseract(args.tesseract)
-    check_language(tess, args.lang)
     stem = clean_title(args.pdf.stem)
     slug = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
     out = args.out or Path(__file__).resolve().parent.parent / "references" / "md" / slug
     cache = out / "pages.pickle"
     reuse = args.reuse_ocr and cache.exists()
+    tess = ""
+    if not reuse:
+        tess = find_tesseract(args.tesseract)
+        check_language(tess, args.lang)
     if out.exists() and not reuse:
         for p in ("images", "debug"):
             shutil.rmtree(out / p, ignore_errors=True)
@@ -1150,6 +1188,15 @@ def main() -> None:
         with open(cache, "rb") as fh:
             results = pickle.load(fh)
         left = {i for i in results if results[i].figures and results[i].figures[0].role == "spread"}
+        for i, result in results.items():
+            if result.n_dice and not any(f.role == "dice" and (out / f.file).is_file() for f in result.figures):
+                result.figures = [f for f in result.figures if f.role != "dice"]
+                gray, _ = load_page(doc, i)
+                ink = binarize(gray)
+                _, dice, _ = segment(ink, result.S)
+                fig = dice_figure(ink, dice, i + 1, result.S, out)
+                if fig:
+                    result.figures.append(fig)
         print(f"riusati {len(results)} risultati di OCR da {cache.name}", file=sys.stderr)
     else:
         print(f"{len(pages)} pagine da elaborare…", file=sys.stderr)
@@ -1187,10 +1234,11 @@ def main() -> None:
         page_dice[i + 1] = r.n_dice
         for b in build_blocks(r, state):
             # un paragrafo non concluso continua nella pagina successiva
-            if (b.kind == "para" and blocks and blocks[-1].kind == "para" and blocks[-1].page == b.page - 1
-                    and (blocks[-1].text.endswith("-") or not re.search(r"[.!?»…:;)]$", blocks[-1].text.rstrip()))):
-                blocks[-1].text = join_lines([blocks[-1].text, b.text])
-                blocks[-1].page = b.page
+            previous = next((x for x in reversed(blocks) if not (x.kind == "image" and x.figure.role == "dice")), None)
+            if (b.kind == "para" and previous and previous.kind == "para" and previous.page == b.page - 1
+                    and (previous.text.endswith("-") or not re.search(r"[.!?»…:;)]$", previous.text.rstrip()))):
+                previous.text = join_lines([previous.text, b.text])
+                previous.page = b.page
                 continue
             blocks.append(b)
 
@@ -1213,7 +1261,8 @@ def main() -> None:
             hit = next((e for e in registry if abs(e["aspect"] / aspect - 1) < 0.15 and np.abs(e["sig"] - sig).mean() < 0.22), None)
             if hit is None:
                 name = f"images/ornaments/ornament-{len(registry) + 1:02d}.png"
-                save_ink(f.ink, out / name)
+                if not (out / name).is_file():
+                    save_ink(f.ink, out / name)
                 hit = {"sig": sig, "aspect": aspect, "fig": Figure("ornament", f.page, 0, list(f.ops), file=name,
                                                                   width=f.width, height=f.height, alt="Ornamento"),
                        "pages": []}
@@ -1225,7 +1274,7 @@ def main() -> None:
             continue
         final.append(b)
         figures_used.append(f)
-    blocks = defer_midsection_images(final)
+    blocks = defer_midsection_images(add_spread_headings(final))
 
     number_sections(blocks, report)
     md_lines, _ = render_blocks(blocks, report)
@@ -1251,7 +1300,7 @@ def main() -> None:
             uniq_figs.setdefault(f.file, f)
     for e in registry:
         uniq_figs.setdefault(e["fig"].file, e["fig"])
-    sheets = make_contact_sheets([f for f in uniq_figs.values() if f.role != "cover"], out)
+    sheets = make_contact_sheets([f for f in uniq_figs.values() if f.role not in ("cover", "dice")], out)
 
     write_report(out / "report.md", stem, args, blocks, report, page_dice, results, uniq_figs, registry, sheets, dropped_tail, left)
     print(f"\nFatto: {md_path}\nVerifiche: {out / 'report.md'}", file=sys.stderr)
@@ -1268,8 +1317,8 @@ def write_report(path, stem, args, blocks, report, page_dice, results, figs, reg
     L += ["## Riepilogo", "",
           f"- paragrafi riconosciuti: {len(present)}/{MAX_SECTION}; mancanti: {missing or 'nessuno'}",
           f"- riferimenti incrociati collegati: {len(report.links)}",
-          f"- dadi scartati: {sum(page_dice.values())} in {sum(1 for d in page_dice.values() if d)} pagine",
-          f"- immagini: {sum(1 for f in figs.values() if f.role not in ('ornament', 'cover', 'spread'))} illustrazioni, "
+          f"- dadi rilevati: {sum(page_dice.values())} in {sum(1 for d in page_dice.values() if d)} pagine",
+          f"- immagini: {sum(1 for f in figs.values() if f.role not in ('ornament', 'cover', 'spread', 'dice'))} illustrazioni, "
           f"{len(registry)} ornamenti distinti, doppie pagine ricucite: {sum(1 for f in figs.values() if f.role == 'spread')}",
           f"- pagine di catalogo/pubblicità scartate in coda: {dropped_tail or 'nessuna'}", ""]
     L += ["## Avvisi", ""] + ([f"- {w}" for w in report.warnings] or ["- nessuno"]) + [""]
