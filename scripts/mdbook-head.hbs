@@ -3,6 +3,11 @@
         display: none;
     }
 
+    main img[src$="-dice.png"] {
+        display: block;
+        margin-inline: auto;
+    }
+
     /* mdBook 0.4.52 applica una palette scura di fallback senza JavaScript. */
     @media (prefers-color-scheme: dark) {
         html.light:not(.js) {

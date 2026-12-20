@@ -45,7 +45,7 @@ from scipy import ndimage as ndi
 from adventure import OCR_CAPTION, Report, link_number, linkify
 
 REF_WIDTH = 1100  # larghezza (px) a cui sono tarate le soglie; le altre scale in proporzione
-SECTION_COUNTS = {1: 456, 2: 511, 3: 498, 4: 799}
+SECTION_COUNTS = {1: 456, 2: 511, 3: 498, 4: 800}
 BACK_MATTER = ("collane", "libro fantasy", "librofantasy", "rolegame", "catalogo", "stampare", "kata kumbas",
                "giochi di ruolo", "atlantide", "amico lettore", "edizioni e. elle")
 EIGHT = np.ones((3, 3), bool)

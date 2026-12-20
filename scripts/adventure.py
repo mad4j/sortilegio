@@ -5,7 +5,7 @@ import re
 
 OCR_CAPTION = re.compile(
     r"(?P<number>[0-9]{1,3})(?:[ \t]*\.[ \t]*|[ \t]+)"
-    r"(?:(?:\(?fig\.?|a|ga|g\.|—)[ \t]*)?(?P<figure>[0-9]{1,3})\)",
+    r"(?:(?:\(?fig\.?|a|ga|g\.|zz|—)[ \t]*)?(?P<figure>[0-9]{1,3})\)",
     re.IGNORECASE,
 )
 LINK_RE = re.compile(

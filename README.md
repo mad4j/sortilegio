@@ -25,7 +25,9 @@ in corsivo sotto l'immagine. Per aggiungerle a una conversione precedente,
 riesegui lo script senza `--reuse-ocr`. Se il titolo nell'avventura è
 `1. (fig. 1)`, solo il numero diventa un'intestazione (`### 1`); il
 riferimento alla figura resta nel testo sottostante. I rimandi a paragrafi
-mancanti sono segnalati nel report invece di diventare link rotti.
+mancanti sono segnalati nel report invece di diventare link rotti. Le correzioni
+al riconoscimento dei titoli si applicano anche rigenerando il Markdown con
+`--reuse-ocr`.
 
 ## Creare il progetto mdBook unico
 
@@ -54,7 +56,9 @@ la sezione delle regole del volume. Ogni pagina delle regole del volume ha anche
 cartella; le immagini del Regolamento stanno in `regolamento/images/<volume>/`. Dai Markdown precedenti il generatore recupera i numeri
 rimasti in citazioni o didascalie OCR e collega i riferimenti nel testo e nelle
 tabelle di incantesimi solo ai paragrafi presenti. I confini mancanti o ambigui
-e i riferimenti non risolti vengono segnalati. Il pannello Dadi mostra due dadi casuali all'apertura; un clic sui dadi li rilancia.
+e i riferimenti non risolti vengono segnalati. Le immagini dei dadi a fondo
+pagina sono centrate nella colonna di lettura. Il pannello Dadi mostra due dadi
+casuali all'apertura; un clic sui dadi li rilancia.
 
 Da PowerShell, con [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html)
 disponibile nel `PATH` (la CI usa la versione 0.4.52):

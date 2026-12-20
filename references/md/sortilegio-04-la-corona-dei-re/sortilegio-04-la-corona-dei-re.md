@@ -1126,7 +1126,7 @@ Nell’occhio del grassone spunta una lacrima quando dai il colpo di grazia al s
 
 ### 148
 
-Possiedi un fischietto d’argento, o dell’acqua incantata del Fiume Timpang? In questo caso puoi usare uno dei due. Se ti servi del fischietto vai all’800; se usi l’acqua vai al [537](#537). Se non hai nessuno dei due torna al [351](#351) e fai un’altra scelta.
+Possiedi un fischietto d’argento, o dell’acqua incantata del Fiume Timpang? In questo caso puoi usare uno dei due. Se ti servi del fischietto vai all’[800](#800); se usi l’acqua vai al [537](#537). Se non hai nessuno dei due torna al [351](#351) e fai un’altra scelta.
 
 ![Ornamento](images/ornaments/ornament-13.png)
 
@@ -3433,7 +3433,7 @@ Sh’houri dà un’occhiata alla pergamena. «Sì» dice, «capisco il messaggi
 
 ### 526
 
-Il vecchio sbatte le palpebre, contrae un muscolo della bocca e a poco a poco il suo cadavere riprende vita. Quando è in grado di sedersi, Farren Whyde ti guarda con un volto inespressivo: non ricorda nulla della stanza, O di te, e passa un bel po’ di tempo prima che tu riesca a spiegargli tutto. «Amico mio» dice infine, «se ciò che mi dici è vero ti devo la vita. Ed anche di più, poiché tutti coloro che sono interessati all’Alleanza di Femphrey ti devono la speranza in un avvenire di pace e di prosperità. Purtroppo, però, tutti 1 tuoi sforzi saranno inutili se non riuscirai a riportare la corona nel tuo regno; ma forse conosco la maniera per ripagarti del tuo coraggio». Si dirige verso la sua scrivania, apre l’ultimo cassetto e prende una borsa di velluto che contiene una sfera di un limpido cristallo. Il vecchio ci guarda dentro e dice: «Se sono ancora vivi, i Samaritani possono aiutarti. Ah, sì. Ecco Pavoncella». Guardi anche tu nella sfera e vedi l’immagine di un Uomo-Uccello che impartisce ordini con aria arrabbiata. «Costei» riprende Farren Whyde, «è il capo dei Samaritani di Schinn. Loro ti aiuteranno a tornare ad Analand perché odiano l’Arcimago quanto te. Puoi chiamarli con questo». Ti dà un fischietto d’argento. Vai all’800.
+Il vecchio sbatte le palpebre, contrae un muscolo della bocca e a poco a poco il suo cadavere riprende vita. Quando è in grado di sedersi, Farren Whyde ti guarda con un volto inespressivo: non ricorda nulla della stanza, O di te, e passa un bel po’ di tempo prima che tu riesca a spiegargli tutto. «Amico mio» dice infine, «se ciò che mi dici è vero ti devo la vita. Ed anche di più, poiché tutti coloro che sono interessati all’Alleanza di Femphrey ti devono la speranza in un avvenire di pace e di prosperità. Purtroppo, però, tutti 1 tuoi sforzi saranno inutili se non riuscirai a riportare la corona nel tuo regno; ma forse conosco la maniera per ripagarti del tuo coraggio». Si dirige verso la sua scrivania, apre l’ultimo cassetto e prende una borsa di velluto che contiene una sfera di un limpido cristallo. Il vecchio ci guarda dentro e dice: «Se sono ancora vivi, i Samaritani possono aiutarti. Ah, sì. Ecco Pavoncella». Guardi anche tu nella sfera e vedi l’immagine di un Uomo-Uccello che impartisce ordini con aria arrabbiata. «Costei» riprende Farren Whyde, «è il capo dei Samaritani di Schinn. Loro ti aiuteranno a tornare ad Analand perché odiano l’Arcimago quanto te. Puoi chiamarli con questo». Ti dà un fischietto d’argento. Vai all’[800](#800).
 
 ![Dadi (pagina 279 del PDF)](images/p279-dice.png)
 
@@ -4848,7 +4848,9 @@ Perdi 1 punto di Resistenza. Possiedi un medaglione tempestato di pietre prezios
 
 Perdi 1 punto di Resistenza. Possiedi un gio1ello solare? Se non ce l’hai l’incantesimo non fa effetto, quindi devi provare a passare tra 1 Goblin (vai al [56](#56)). Se possiedi un gioiello solare vai al [764](#764).
 
-> 800 zz 41)
+### 800
+
+*(fig. 41)*
 
 Ti avvicini alla finestra e soffi nel fischietto, ed un trillo acuto risuona tutt’intorno. Attendi qualche istante, ma vedendo che non succede niente cominci ad allar-
 

@@ -128,6 +128,24 @@ class PdfToMarkdownTests(unittest.TestCase):
         self.assertIn("Torna al [1](#1).", text)
         self.assertEqual(report.missing_links, {(1, 999)})
 
+    def test_recovers_final_heading_with_corrupted_figure_reference(self):
+        page = PageResult(382, W=1110, H=1889, lines=[
+            Line([Word("799", 504, 1180, 570, 1211, 91)]),
+            Line([Word("Ora vai all’800 per continuare.", 33, 1232, 1043, 1276, 95)]),
+            Line([Word("800", 423, 1499, 489, 1531, 81),
+                  Word("zz", 553, 1510, 569, 1540, 0),
+                  Word("41)", 589, 1499, 653, 1540, 28)]),
+            Line([Word("Qui si conclude la tua avventura.", 33, 1551, 1044, 1589, 95)]),
+        ])
+
+        report = Report()
+        blocks = build_blocks(page, {"adventure": True, "magic": False})
+        text = "\n".join(render_blocks(blocks, report)[0])
+
+        self.assertIn("Ora vai all’[800](#800) per continuare.", text)
+        self.assertIn("### 800\n\n*(fig. 41)*\n\nQui si conclude la tua avventura.", text)
+        self.assertEqual(report.missing_links, set())
+
 
 if __name__ == "__main__":
     unittest.main()

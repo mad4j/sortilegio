@@ -2,8 +2,8 @@
 
 ## Riepilogo
 
-- paragrafi riconosciuti: 799/799; mancanti: nessuno
-- riferimenti incrociati collegati: 1442
+- paragrafi riconosciuti: 800/800; mancanti: nessuno
+- riferimenti incrociati collegati: 1444
 - dadi rilevati: 401 in 217 pagine
 - immagini: 43 illustrazioni, 13 ornamenti distinti, doppie pagine ricucite: 1
 - pagine di catalogo/pubblicità scartate in coda: [406, 407, 408, 409, 410, 411, 412]
@@ -76,8 +76,7 @@ Alcuni sono legittimi (raggiunti con calcoli o incantesimi); gli altri possono i
 
 ## Riferimenti a paragrafi senza destinazione
 
-- 148 → 800
-- 526 → 800
+- nessuno
 
 ## Pagine con un numero anomalo di dadi (1 o più di 2)
 
