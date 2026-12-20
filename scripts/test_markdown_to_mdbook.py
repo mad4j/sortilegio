@@ -266,6 +266,34 @@ class MarkdownToMdbookTests(unittest.TestCase):
                 self.assertIn("Regole di prova.", chapters["regole.md"])
                 self.assertTrue(chapters["avventura.md"].startswith("### 1 {#1}\n\n*(fig. 1)*"))
 
+    def test_moves_first_captioned_illustration_to_adventure(self):
+        figures = (
+            "![Illustrazione](images/frontispiece.png)\n\n"
+            "![Illustrazione](images/figure-1.png)\n\n"
+            "*(fig. 1) Didascalia della prima figura*\n\n"
+        )
+        chapters = split_book(BOOK.replace("## L'avventura", figures + "## L'avventura"))
+
+        self.assertIn("![Illustrazione](images/frontispiece.png)", chapters["regole.md"])
+        self.assertNotIn("figure-1.png", chapters["regole.md"])
+        self.assertIn(
+            "## L'avventura {#lavventura}\n\n"
+            "![Illustrazione](images/figure-1.png)\n\n"
+            "*(fig. 1) Didascalia della prima figura*\n\n"
+            "### 1 {#1}",
+            chapters["avventura.md"],
+        )
+
+    def test_moves_first_illustration_without_caption_to_adventure(self):
+        figure = "![Illustrazione](images/first.png)\n\n"
+        chapters = split_book(BOOK.replace("## L'avventura", figure + "## L'avventura"))
+
+        self.assertNotIn("first.png", chapters["regole.md"])
+        self.assertIn(
+            "## L'avventura {#lavventura}\n\n![Illustrazione](images/first.png)\n\n### 1 {#1}",
+            chapters["avventura.md"],
+        )
+
     def test_rejects_missing_or_ambiguous_adventure_start(self):
         for marker in ("", "> 1 (fig. 1)\n\n> 1 fig 1)"):
             with self.subTest(marker=marker):

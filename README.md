@@ -44,6 +44,8 @@ dell'indice di ogni volume puntano lì. Nei volumi restano solo le parti diverse
 avventura), **Avventura** e, se avanzano contenuti non comuni dopo gli
 incantesimi (pubblicità di fine volume), una pagina **Appendice**. Con un solo
 volume o senza sezioni in comune non viene creato nessun Regolamento.
+La prima illustrazione con didascalia viene spostata in **Avventura** insieme
+alla didascalia; se non ci sono didascalie, viene spostata la prima illustrazione.
 La pagina iniziale **Sortilegio** e il menu laterale mostrano l'Introduzione comune e,
 sotto il titolo di ciascun volume, le sue sezioni, senza il prefisso `Sortilegio - `. Il titolo
 apre la copertina e l'indice (`inizio.md`); **Introduzione** apre direttamente

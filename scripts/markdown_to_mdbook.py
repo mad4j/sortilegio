@@ -152,6 +152,9 @@ def anchor_book(text: str, *, source: Path | None = None) -> dict[str, str]:
             report.warn("Riferimenti senza destinazione lasciati come testo: " + ", ".join(map(str, targets)))
         if report.warnings:
             warnings.warn(f"{source or 'Avventura'}: {'; '.join(report.warnings)}", stacklevel=2)
+    pieces["regole.md"], pieces["avventura.md"] = move_first_illustration(
+        pieces["regole.md"], pieces["avventura.md"]
+    )
     seen: Counter[str] = Counter()
 
     for filename, body in pieces.items():
@@ -178,6 +181,33 @@ def anchor_book(text: str, *, source: Path | None = None) -> dict[str, str]:
     if missing:
         raise ValueError("Link senza destinazione: " + ", ".join(f"#{link}" for link in sorted(missing)))
     return pieces
+
+
+def move_first_illustration(rules: str, adventure: str) -> tuple[str, str]:
+    paragraphs = list(re.finditer(r"\S(?:.*?\S)?(?=\n[ \t]*\n|\Z)", rules, re.S))
+    illustrations = [
+        i for i, paragraph in enumerate(paragraphs)
+        if (image := IMAGE_TAG.fullmatch(paragraph[0].strip())) and image["alt"] == "Illustrazione"
+    ]
+    if not illustrations:
+        return rules, adventure
+
+    caption = re.compile(r"\*\(fig\.\s*\d+\).*?\*", re.S)
+    captioned = [
+        (i, i + 1) for i in illustrations
+        if i + 1 < len(paragraphs) and caption.fullmatch(paragraphs[i + 1][0].strip())
+    ]
+    image_index, end_index = captioned[0] if captioned else (illustrations[0], illustrations[0])
+    image = paragraphs[image_index]
+    end = paragraphs[end_index]
+    moved = rules[image.start():end.end()]
+    rules = rules[:image.start()] + rules[end.end():]
+    rules = re.sub(r"\n{3,}", "\n\n", rules)
+
+    title = re.match(r"## [^\n]+", adventure)
+    insertion = title.end() if title else 0
+    adventure = adventure[:insertion] + "\n\n" + moved.strip() + "\n\n" + adventure[insertion:].lstrip()
+    return rules, adventure
 
 
 def heading_id(title: str) -> str:
