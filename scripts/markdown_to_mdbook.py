@@ -228,8 +228,10 @@ def create_book(source: Path, output: Path) -> None:
         volume_title = volume_title.removeprefix("Sortilegio - ")
         if not collection:
             title = volume_title
-        label = volume_title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
-        volume_link = f"[{label}]({(folder / START_PAGE).as_posix()})"
+        toc_title = re.sub(r"^0\d+\s+-\s*", "", volume_title)
+        toc_label = toc_title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+        start_path = (folder / START_PAGE).as_posix()
+        volume_link = f"[{toc_label}]({start_path})"
         summary.append(f"- {volume_link}")
         if collection:
             landing.extend([f"## {volume_link}", ""])

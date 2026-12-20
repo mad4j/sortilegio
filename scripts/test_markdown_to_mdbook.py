@@ -226,11 +226,13 @@ class MarkdownToMdbookTests(unittest.TestCase):
                 volume = sources / name
                 (volume / "images").mkdir(parents=True)
                 text = (
-                    BOOK.replace("# Il ponte", "# Sortilegio - Volume 1").replace(
+                    BOOK.replace("# Il ponte", "# Sortilegio - 01 - Volume 1").replace(
                         "## Indice", "![Copertina](images/ponte.svg)\n\n## Indice"
                     )
                     if index == 1
-                    else OCR_BOOK.replace("Il bosco", f"Volume {index}").replace("[Ingresso](#ingresso) · ", "")
+                    else OCR_BOOK.replace("Il bosco", f"{index:02d} - Volume {index}").replace(
+                        "[Ingresso](#ingresso) · ", ""
+                    )
                 )
                 (volume / f"{name}.md").write_text(text, encoding="utf-8")
                 (volume / "images" / "ponte.svg").write_text("<svg/>", encoding="utf-8")
@@ -259,6 +261,8 @@ class MarkdownToMdbookTests(unittest.TestCase):
                         (f"{name}/magia.html", "Libro della magia"),
                     ]
                     expected.extend(volume_links)
+                    self.assertNotIn(f"{index:02d} - ", toc)
+                    self.assertNotIn(f"{index:02d} - ", home)
                     for path, label in volume_links:
                         self.assertIn(f'href="{path}">{label}</a>', home)
                         self.assertTrue((site / path).is_file())
