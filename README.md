@@ -20,9 +20,12 @@ immagini, con fogli di contatto per il controllo visivo. I dadi a fondo
 pagina vengono conservati come immagini. Opzioni utili: `--pages 28-45`,
 `--skip-ornaments`, `--reuse-ocr` (riusa l'OCR e le immagini già calcolati,
 senza richiedere Tesseract) e `--debug`.
-I numeri di paragrafo uniti a una didascalia vengono riconosciuti anche nella
-scansione; i riferimenti senza un paragrafo corrispondente sono segnalati nel
-report invece di diventare link rotti.
+Le didascalie delle illustrazioni, presenti dal volume 2, vengono trascritte
+in corsivo sotto l'immagine. Per aggiungerle a una conversione precedente,
+riesegui lo script senza `--reuse-ocr`. Se il titolo nell'avventura è
+`1. (fig. 1)`, solo il numero diventa un'intestazione (`### 1`); il
+riferimento alla figura resta nel testo sottostante. I rimandi a paragrafi
+mancanti sono segnalati nel report invece di diventare link rotti.
 
 ## Creare il progetto mdBook unico
 

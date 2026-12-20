@@ -23,6 +23,10 @@ Alcuni sono legittimi (raggiunti con calcoli o incantesimi); gli altri possono i
 - paragrafo 117: «…ita quando l’hai ridotto al 3 (o meno di 3) punti di R…»
 - paragrafo 187: «…i ti verrà in aiuto. Vai al 79 del secondo volume per v…»
 
+## Riferimenti a paragrafi senza destinazione
+
+- nessuno
+
 ## Pagine con un numero anomalo di dadi (1 o più di 2)
 
 nessuna

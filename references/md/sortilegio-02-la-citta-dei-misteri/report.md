@@ -2,23 +2,55 @@
 
 ## Riepilogo
 
-- paragrafi riconosciuti: 0/456; mancanti: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456]
-- riferimenti incrociati collegati: 0
+- paragrafi riconosciuti: 511/511; mancanti: nessuno
+- riferimenti incrociati collegati: 982
 - dadi rilevati: 227 in 113 pagine
-- immagini: 31 illustrazioni, 28 ornamenti distinti, doppie pagine ricucite: 2
+- immagini: 34 illustrazioni, 22 ornamenti distinti, doppie pagine ricucite: 2
 - pagine di catalogo/pubblicità scartate in coda: [274, 275, 276]
 
 ## Avvisi
 
-- ultimo paragrafo riconosciuto: 0 (attesi 456)
+- intestazione «9» duplicata o errata (atteso 90): corretta in 90
 
 ## Paragrafi senza riferimenti in ingresso
 
 Alcuni sono legittimi (raggiunti con calcoli o incantesimi); gli altri possono indicare un numero letto male.
 
-nessuno
+5, 12, 20, 32, 45, 48, 72, 74, 79, 107, 115, 124, 142, 146, 166, 180, 190, 200, 214, 241, 255, 274, 304, 335, 412, 421
 
 ## Riferimenti «al N» non collegati (da controllare)
+
+- paragrafo 9: «…nti puoi proseguire (va! al 294).…»
+- paragrafo 33: «…nta su uno dei due (vai: al 190), altrimenti puoi limita…»
+- paragrafo 78: «…i all’88); il naso (vai: al 296); le labbra (vai al 231)…»
+- paragrafo 79: «…Se arrivi al 244…»
+- paragrafo 79: «…Se arrivi al 110…»
+- paragrafo 88: «…4); l’occhio destro (va! al 2); l’occhio sinistro (vai…»
+- paragrafo 91: «…Vas al 180.…»
+- paragrafo 118: «…uccidere le Arpie andate al 74.…»
+- paragrafo 152: «…metterti in cammino (va! al 319)?…»
+- paragrafo 155: «…edi della statua e corri al 146.…»
+- paragrafo 164: «…uggi dalla cappella (val al 16)?…»
+- paragrafo 173: «…al 34) o preferisci combattere…»
+- paragrafo 175: «… ricorri alla magia (va! al 26)?…»
+- paragrafo 224: «…i valore da rubare (vai: al 205), ti avvicini all’altare…»
+- paragrafo 228: «…ì vai al 247, altrimenti al 259.…»
+- paragrafo 235: «…edere cosa accadrà (vai: al 154) a meno che tu non inten…»
+- paragrafo 262: «…Altrimenti va! al 61.…»
+- paragrafo 296: «…4); l’occhio destro (va! al 2); l’occhio sinistro (vai…»
+- paragrafo 296: «…la guancia sinistra (va! all’88); le labbra (vai al 231)…»
+- paragrafo 318: «…2var al 5…»
+- paragrafo 321: «…93 se hai aiutato PElfo, al 335 se hai soccorso il Folle…»
+- paragrafo 328: «…ruppo di abitazioni (va! al 32) o svoltare a destra (va…»
+- paragrafo 350: «…oblin di attaccarlo (var al 403) o gli dici di sparire e…»
+- paragrafo 380: «…che potrà aiutarti (vai: al 61); altrimenti puoi proseg…»
+- paragrafo 383: «… lasciarti passare. Vai: al 46.…»
+- paragrafo 423: «…aminare la capanna (vai: al 27) o te ne vai in fretta (…»
+- paragrafo 487: «…incammini a destra (vai: al 198) o a sinistra (vai: al 1…»
+- paragrafo 487: «… 198) o a sinistra (vai: al 132)?…»
+- paragrafo 498: «…lio a bere la birra: var al 236. Se invece hai la calott…»
+
+## Riferimenti a paragrafi senza destinazione
 
 - nessuno
 
@@ -578,6 +610,12 @@ Anteprime per il controllo visivo: `images/_contact_sheet_01.png`, `images/_cont
 
 - dadi a fondo pagina
 
+### images/p200-illustration.png (illustration, pagina PDF 200)
+
+- ritaglio sul riquadro di pagina (108, 289, 924, 1517), scartati 159 px estranei (testo/sporco vicino)
+- raddrizzata di -0.92° (nitidezza dei profili x1.3)
+- margine uniforme di 7px, risultato 832x1253
+
 ### images/p201-dice.png (dice, pagina PDF 201)
 
 - dadi a fondo pagina
@@ -652,6 +690,12 @@ Anteprime per il controllo visivo: `images/_contact_sheet_01.png`, `images/_cont
 
 - dadi a fondo pagina
 
+### images/p234-illustration.png (illustration, pagina PDF 234)
+
+- ritaglio sul riquadro di pagina (315, 710, 879, 1548), scartati 134 px estranei (testo/sporco vicino)
+- inclinazione stimata -0.30° (x1.1): non corretta
+- margine uniforme di 7px, risultato 578x852
+
 ### images/p235-dice.png (dice, pagina PDF 235)
 
 - dadi a fondo pagina
@@ -679,6 +723,12 @@ Anteprime per il controllo visivo: `images/_contact_sheet_01.png`, `images/_cont
 ### images/p247-dice.png (dice, pagina PDF 247)
 
 - dadi a fondo pagina
+
+### images/p248-illustration.png (illustration, pagina PDF 248)
+
+- ritaglio sul riquadro di pagina (165, 199, 900, 1377), scartati 283 px estranei (testo/sporco vicino)
+- raddrizzata di -0.36° (nitidezza dei profili x1.3)
+- margine uniforme di 7px, risultato 770x1197
 
 ### images/p249-dice.png (dice, pagina PDF 249)
 
@@ -799,37 +849,7 @@ Anteprime per il controllo visivo: `images/_contact_sheet_01.png`, `images/_cont
 - ritaglio sul riquadro di pagina (15, 633, 289, 812), scartati 167 px estranei (testo/sporco vicino)
 - margine uniforme di 7px, risultato 299x217
 
-### images/ornaments/ornament-22.png (ornament, pagina PDF 200) — usato in 1 pagine (200)
-
-- ritaglio sul riquadro di pagina (108, 289, 924, 1199), scartati 241 px estranei (testo/sporco vicino)
-- margine uniforme di 7px, risultato 831x930
-
-### images/ornaments/ornament-23.png (ornament, pagina PDF 200) — usato in 1 pagine (200)
-
-- ritaglio sul riquadro di pagina (562, 1421, 607, 1517), scartati 16 px estranei (testo/sporco vicino)
-- margine uniforme di 7px, risultato 59x110
-
-### images/ornaments/ornament-24.png (ornament, pagina PDF 234) — usato in 1 pagine (234)
-
-- ritaglio sul riquadro di pagina (315, 710, 879, 1548), scartati 134 px estranei (testo/sporco vicino)
-- margine uniforme di 7px, risultato 578x852
-
-### images/ornaments/ornament-25.png (ornament, pagina PDF 248) — usato in 1 pagine (248)
-
-- ritaglio sul riquadro di pagina (167, 199, 746, 798), scartati 712 px estranei (testo/sporco vicino)
-- margine uniforme di 7px, risultato 636x641
-
-### images/ornaments/ornament-26.png (ornament, pagina PDF 248) — usato in 1 pagine (248)
-
-- ritaglio sul riquadro di pagina (418, 1129, 900, 1377), scartati 27 px estranei (testo/sporco vicino)
-- margine uniforme di 7px, risultato 496x264
-
-### images/ornaments/ornament-27.png (ornament, pagina PDF 248) — usato in 1 pagine (248)
-
-- ritaglio sul riquadro di pagina (165, 1202, 348, 1337), scartati 378 px estranei (testo/sporco vicino)
-- margine uniforme di 7px, risultato 199x150
-
-### images/ornaments/ornament-28.png (ornament, pagina PDF 254) — usato in 1 pagine (254)
+### images/ornaments/ornament-22.png (ornament, pagina PDF 254) — usato in 1 pagine (254)
 
 - ritaglio sul riquadro di pagina (30, 1049, 1028, 1752), scartati 23 px estranei (testo/sporco vicino)
 - margine uniforme di 7px, risultato 1012x717

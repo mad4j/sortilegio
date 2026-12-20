@@ -106,6 +106,7 @@ class Figure:
     alt: str = ""
     ink: np.ndarray | None = None
     rows: list[list[str]] = field(default_factory=list)
+    caption: str = ""
 
 
 @dataclass
@@ -596,6 +597,32 @@ def dice_figure(ink: np.ndarray, dice: list, page_no: int, S: float, out: Path) 
                   width=x1 - x0, height=y1 - y0, alt=f"Dadi (pagina {page_no} del PDF)")
 
 
+FIGURE_CAPTION = re.compile(r"\(?\s*f[îi]+[ga2o8]?\.?\s*(\d{1,3})\)\s*(.*)", re.I)
+
+
+def ocr_figure_caption(ctx: Ctx, gray: np.ndarray, y: int, S: float, name: str) -> tuple[str, list[Line]]:
+    strip = gray[y:]
+    if not strip.size:
+        return "", []
+    lines = build_lines(ocr_words(ctx, strip, name, psm=6), S)
+    for i, line in enumerate(lines):
+        match = FIGURE_CAPTION.fullmatch(tidy(line.text))
+        if not match:
+            continue
+        number, description = match.groups()
+        parts = [f"(fig. {number})", description]
+        used = [line]
+        for nxt in lines[i + 1:]:
+            text = tidy(nxt.text)
+            if (nxt.y0 - used[-1].y1 > 20 * S or sum(c.isalpha() for c in text) < 2
+                    or FIGURE_CAPTION.fullmatch(text) or OCR_CAPTION.fullmatch(text)):
+                break
+            parts.append(text)
+            used.append(nxt)
+        return join_lines(parts), used
+    return "", []
+
+
 def process_page(ctx: Ctx, idx: int) -> PageResult:
     doc = thread_doc(ctx.pdf)
     page_no = idx + 1
@@ -646,6 +673,28 @@ def process_page(ctx: Ctx, idx: int) -> PageResult:
         return res
 
     counters = {"illustration": 0, "table": 0}
+    masked = gray.copy()
+    m = int(8 * S)
+    captions: dict[tuple[int, int, int, int], str] = {}
+    artwork = [r for r in regions if r.role == "illustration"]
+    if not artwork:
+        # Una scena chiara può essere segmentata in più frammenti decorativi.
+        ornaments = [r.box for r in regions if r.role == "ornament"]
+        if ornaments:
+            x0, y0 = min(b[0] for b in ornaments), min(b[1] for b in ornaments)
+            x1, y1 = max(b[2] for b in ornaments), max(b[3] for b in ornaments)
+            if y1 - y0 >= 0.4 * res.H and x1 - x0 >= 0.45 * res.W:
+                artwork = [Region((x0, y0, x1, y1), "illustration")]
+    for region_idx, r in enumerate(artwork):
+        y = max(r.box[3], res.H - int(360 * S))
+        caption, caption_lines = ocr_figure_caption(ctx, gray, y, S, f"p{page_no}-caption-{region_idx}")
+        if not caption:
+            continue
+        if r not in regions:
+            regions = [region for region in regions if region.role != "ornament"] + [r]
+        captions[r.box] = caption
+        for ln in caption_lines:
+            masked[max(y, y + ln.y0 - m):y + ln.y1 + m, max(0, ln.x0 - m):ln.x1 + m] = 255
     for r in sorted(regions, key=lambda r: r.box[1]):
         y = (r.box[1] + r.box[3]) / 2
         if r.role == "table":
@@ -655,7 +704,7 @@ def process_page(ctx: Ctx, idx: int) -> PageResult:
         ops = []
         fig_ink = crop_figure(ink, lab, r.box, S, r.role == "illustration", ops)
         fig = Figure(r.role, page_no, y, ops, width=fig_ink.shape[1], height=fig_ink.shape[0],
-                     alt="Illustrazione" if r.role == "illustration" else "Ornamento")
+                     alt="Illustrazione" if r.role == "illustration" else "Ornamento", caption=captions.get(r.box, ""))
         if r.role == "illustration":
             fig.file = figure_name(page_no, "illustration", counters["illustration"])
             counters["illustration"] += 1
@@ -668,8 +717,6 @@ def process_page(ctx: Ctx, idx: int) -> PageResult:
     if fig:
         res.figures.append(fig)
 
-    masked = gray.copy()
-    m = int(8 * S)
     for r in regions:
         x0, y0, x1, y1 = r.box
         masked[max(0, y0 - m):y1 + m, max(0, x0 - m):x1 + m] = 255
@@ -805,18 +852,18 @@ def build_blocks(res: PageResult, state: dict) -> list[Block]:
             continue
         ln: Line = obj
         text = tidy(ln.text)
-        # Il numero centrato può essere stato unito alla didascalia della figura.
-        caption = OCR_CAPTION.fullmatch(text)
+        # Il riferimento alla figura resta fuori dall'intestazione numerica.
+        reference = OCR_CAPTION.fullmatch(text)
         core = re.sub(r"^\W+|\W+$", "", text)
-        cand = caption["number"] if caption else core.translate(DIGIT_FIX) if len(core) <= 3 else core
+        cand = reference["number"] if reference else core.translate(DIGIT_FIX) if len(core) <= 3 else core
         if not state["magic"] and not text.startswith("+") and re.fullmatch(r"\d{1,3}", cand) and centered(ln, 0.12):
             if state["adventure"] or (cand == "1" and ln.y0 < 0.3 * H):
                 flush()
                 prev = None
                 state["adventure"] = True
                 blocks.append(Block("section", text=cand, page=page_no, number=int(cand)))
-                if caption:
-                    blocks.append(Block("para", f"*(fig. {caption['figure']})*", page=page_no))
+                if reference:
+                    blocks.append(Block("para", f"*(fig. {reference['figure']})*", page=page_no))
                 continue
         if state["magic"] and CODE_RE.fullmatch(text) and centered(ln, 0.2):
             flush()
@@ -1054,6 +1101,8 @@ def render_blocks(blocks: list[Block], report: Report) -> tuple[list[str], dict[
                     lines.append("")
         elif b.kind == "image" and b.figure:
             lines += [f"![{b.figure.alt}]({b.figure.file})", ""]
+            if b.figure.caption:
+                lines += [f"*{b.figure.caption}*", ""]
     return lines, heading_slug
 
 
@@ -1188,7 +1237,7 @@ def main() -> None:
     while order:
         r = results[order[-1]]
         text = r.plain_text.lower()
-        if r.skipped or not text.strip() or any(k in text for k in BACK_MATTER):
+        if r.skipped or any(k in text for k in BACK_MATTER) or (not text.strip() and not any(f.caption for f in r.figures)):
             order.pop()
         else:
             break

@@ -1,13 +1,15 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
 
 from adventure import Report
 from pdf_to_markdown import (
-    Block, Figure, Line, PageResult, Word, add_spread_headings, build_blocks, dice_figure, render_blocks,
+    Block, Ctx, Figure, Line, PageResult, Word, add_spread_headings, build_blocks, dice_figure, process_page,
+    render_blocks,
 )
 
 
@@ -59,12 +61,59 @@ class PdfToMarkdownTests(unittest.TestCase):
         self.assertEqual([b.text for b in result if b.kind == "h2"], ["Mappa", "Scheda"])
         self.assertEqual(result[-2].text, "Scheda")
 
-    def test_ocr_uses_number_before_caption_to_start_avventura_and_ignores_bonus(self):
+    def test_illustration_caption_is_read_separately_and_rendered_under_the_image(self):
+        gray = np.full((1500, 1100), 255, np.uint8)
+        gray[30:1250, 30:1070] = 0
+        for y, right in ((1280, 700), (1315, 500), (1400, 700)):
+            for x in range(100, right, 20):
+                gray[y:y + 25, x:x + 12] = 0
+
+        def ocr(ctx, image, name, psm=None):
+            if psm == 6:
+                self.assertEqual(image[30, 100], 0)
+                return [Word("(fi2. 3) Una didascalia", 100, 30, 700, 55, 90),
+                        Word("su due righe", 100, 65, 500, 90, 90)]
+            self.assertTrue((image[1280:1340] == 255).all())
+            self.assertEqual(image[1400, 100], 0)
+            return [Word("Il testo della pagina rimane separato.", 100, 1400, 700, 1425, 90)]
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            ctx = Ctx("test.pdf", out, "", "ita", 4, out, False, set(), set())
+            with (patch("pdf_to_markdown.thread_doc"), patch("pdf_to_markdown.load_page", return_value=(gray, None)),
+                  patch("pdf_to_markdown.ocr_words", side_effect=ocr)):
+                page = process_page(ctx, 30)
+        blocks = build_blocks(page, {"adventure": True, "magic": False})
+        self.assertEqual([block.kind for block in blocks], ["image", "para"])
+        text = "\n".join(render_blocks(blocks, Report())[0])
+        self.assertIn("![Illustrazione](images/p031-illustration.png)\n\n*(fig. 3) Una didascalia su due righe*", text)
+        self.assertEqual(text.count("Una didascalia"), 1)
+        self.assertIn("Il testo della pagina rimane separato.", text)
+
+    def test_caption_reunites_illustration_fragments(self):
+        gray = np.full((1500, 1100), 255, np.uint8)
+        gray[100:550, 100:700] = 0
+        gray[750:1000, 500:950] = 0
+        for x in range(100, 700, 20):
+            gray[1370:1395, x:x + 12] = 0
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            ctx = Ctx("test.pdf", out, "", "ita", 4, out, False, set(), set())
+            caption = [Word("(fig. 4) Una scena", 100, 230, 700, 255, 90)]
+            with (patch("pdf_to_markdown.thread_doc"), patch("pdf_to_markdown.load_page", return_value=(gray, None)),
+                  patch("pdf_to_markdown.ocr_words", return_value=caption)):
+                page = process_page(ctx, 30)
+            self.assertEqual([(f.role, f.caption) for f in page.figures], [("illustration", "(fig. 4) Una scena")])
+            with Image.open(out / page.figures[0].file) as image:
+                self.assertGreater(image.height, 850)
+
+    def test_ocr_uses_number_before_reference_to_start_avventura_and_ignores_bonus(self):
         def line(text, y, x0=510, x1=590):
             return Line([Word(text, x0, y, x1, y + 20, 95)])
 
         page = PageResult(28, W=1100, H=1200, lines=[
-            line("1 (fig. 1)", 70),
+            line("1. (fig. 1)", 70),
             line("Vai al 511 o al 999. Testo lungo per il margine.", 120, 60, 1040),
             line("+ 1", 200),
             line("511 g. 42)", 300),

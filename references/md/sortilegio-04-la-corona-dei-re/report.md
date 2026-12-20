@@ -2,25 +2,82 @@
 
 ## Riepilogo
 
-- paragrafi riconosciuti: 0/456; mancanti: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456]
-- riferimenti incrociati collegati: 0
+- paragrafi riconosciuti: 799/799; mancanti: nessuno
+- riferimenti incrociati collegati: 1442
 - dadi rilevati: 401 in 217 pagine
 - immagini: 43 illustrazioni, 13 ornamenti distinti, doppie pagine ricucite: 1
 - pagine di catalogo/pubblicità scartate in coda: [406, 407, 408, 409, 410, 411, 412]
 
 ## Avvisi
 
-- ultimo paragrafo riconosciuto: 0 (attesi 456)
+- nessuno
 
 ## Paragrafi senza riferimenti in ingresso
 
 Alcuni sono legittimi (raggiunti con calcoli o incantesimi); gli altri possono indicare un numero letto male.
 
-nessuno
+2, 10, 30, 75, 86, 100, 101, 105, 111, 158, 161, 173, 184, 207, 210, 211, 227, 229, 237, 240, 254, 261, 280, 300, 315, 334, 336, 359, 404, 406, 407, 409, 420, 421, 433, 447, 454, 455, 468, 487, 496, 500, 501, 518, 521, 524, 525, 528, 544, 554, 562, 568, 579, 594, 602, 644, 668, 672, 682, 690, 726, 733, 755, 783, 787
 
 ## Riferimenti «al N» non collegati (da controllare)
 
-- nessuno
+- paragrafo 65: «… se hai ferito l’Idra; e al 305 se è stata lei a ferirti…»
+- paragrafo 87: «…mo passo andando al 488, al 341 o al 359.…»
+- paragrafo 100: «…imo passo andando al 52, al 227 o al 2.…»
+- paragrafo 169: «…ola puoi farlo recandoti al 222; se invece non sei ancor…»
+- paragrafo 175: «…mo passo andando al 349, al 554 o al 2.…»
+- paragrafo 176: «… la porta a destra (vai: al 206) o hai un altro piano (v…»
+- paragrafo 180: «…mo passo andando al 249, al 227 o al 349.…»
+- paragrafo 186: «…; se sei sfortunato vai: all’86.…»
+- paragrafo 227: «…mo passo andando al 410, al 349 o al 249.…»
+- paragrafo 239: «…mi passi andando al 262, al 359 o al 488.…»
+- paragrafo 249: «…mi passi andando al 175, al 227 o al 410.…»
+- paragrafo 256: «…nare qui più tardi (vai: al 336) o rischi il tutto per t…»
+- paragrafo 260: «…rimetti in cammino (vai: al 314) o preferisci tentare la…»
+- paragrafo 262: «…mi passi andando all’87, al 488 o al 52.…»
+- paragrafo 280: «… se vuoi esaminarla vai: al 307. In fondo c’è un’altra p…»
+- paragrafo 304: «… cosa fa la guardia (va! al 496)?…»
+- paragrafo 305: «…tetta dalla magia... Vas al 220.…»
+- paragrafo 308: «…mi passi andando al 175, al 227 o al 410.…»
+- paragrafo 311: «…a: se sei fortunato vai: al 280; se sei sfortunato vai a…»
+- paragrafo 325: «…icono e ti avvicini (va! al 568) o li ignori e continui …»
+- paragrafo 340: «…di quelli che vuo e vai: al 135.…»
+- paragrafo 341: «…mi passi andando al 262, al 239 o al 52.…»
+- paragrafo 342: «…o a rinnegare Libra vai: al 10.…»
+- paragrafo 359: «…rossimi passi vai al 52, al 488 o al 262.…»
+- paragrafo 378: «…ima come reagiscono (val al 522)?…»
+- paragrafo 402: «…o indicato ma vai invece al 631.…»
+- paragrafo 410: «…mi passi andando al 180, al 2 o al 175.…»
+- paragrafo 469: «…quella più piccola (vai: al 404) o nell’altra (vai al 53…»
+- paragrafo 511: «…idoio per evitarli (vai: al 74)? Cerchi di alleggerire …»
+- paragrafo 550: «…orta nel corridoio (vai: al 517), o esaminare un’altra p…»
+- paragrafo 554: «…ossimi passi vai al 249, al 227 o al 100.…»
+- paragrafo 561: «…arma e combatterlo (vai: al 162) o ricorri alla magia?…»
+- paragrafo 565: «… vicina a sinistra (vai: al 161) o la più vicina a destr…»
+- paragrafo 566: «…parte del passaggio (va! al 493)?…»
+- paragrafo 612: «…na al 323 e fai un’altra scelta. S…»
+- paragrafo 619: «…punti di Resistenza (va! al 270). Se invece possiedi un …»
+- paragrafo 620: «…ndo le mani alzate (vai: al 244) o preferisci adottare u…»
+- paragrafo 625: «…enzione di mangiare (va! al 99), ti metti a quattro zam…»
+- paragrafo 625: «…e esplori il fondo (vai: al 14); o ti sdrai per terra e…»
+- paragrafo 638: «…Se vuoi: combattere vai: al 490 e sottrai 3 punti dalla …»
+- paragrafo 655: «…unti di Resistenza (vai: al 394). Se possiedi un ramosce…»
+- paragrafo 670: «…punti di Resistenza (va! al 449). Se hai la calotta mett…»
+- paragrafo 675: «…o: sfodera l’arma e vai: al 442. Se ha: un po’ di polver…»
+- paragrafo 680: «…precipiti su di lui (var al 205)?…»
+- paragrafo 681: «…la e recati direttamente al 329.…»
+- paragrafo 684: «…nel- Ja stanza recandoti al 56.…»
+- paragrafo 688: «…punti di Resistenza (vat al 453). Se possiedi l’anello d…»
+- paragrafo 701: «…unti di Resistenza (vai! al 450). Se ha: il ramoscello, …»
+- paragrafo 707: «…punti di Resistenza (va! al 462). Se possiedi un gio1ell…»
+- paragrafo 758: «…unti di Resistenza (vai: al 462). Se possiedi un anello …»
+- paragrafo 784: «…punti di Resistenza (va! al 449). Se possiedi 1 cristall…»
+- paragrafo 784: «…te e tre le guardie vai: al 397; se ne impaurisci 2 va: …»
+- paragrafo 789: «…punti di Resistenza (va! al 394). Se possiedi un dente d…»
+
+## Riferimenti a paragrafi senza destinazione
+
+- 148 → 800
+- 526 → 800
 
 ## Pagine con un numero anomalo di dadi (1 o più di 2)
 
