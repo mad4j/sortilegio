@@ -28,6 +28,19 @@ BOOK = """# Il ponte
 [Inizia](#1)
 """
 
+UNNUMBERED_BOOK = """# Il bosco
+
+## Ingresso
+
+![Bosco](images/ponte.svg)
+
+[Magia](#libro-della-magia)
+
+## Libro della magia
+
+[Torna](#ingresso)
+"""
+
 
 class MarkdownToMdbookTests(unittest.TestCase):
     def test_creates_three_chapters_with_working_link_targets_and_assets(self):
@@ -79,4 +92,51 @@ class MarkdownToMdbookTests(unittest.TestCase):
             output = source.with_suffix("")
             with self.assertRaisesRegex(ValueError, "images/ponte.svg"):
                 create_book(source, output)
+            self.assertFalse(output.exists())
+
+    def test_collects_volumes_with_independent_assets_and_anchors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "markdown"
+            output = root / "lettore"
+            for name, text in (("02-bosco", UNNUMBERED_BOOK), ("01-ponte", BOOK)):
+                volume = sources / name
+                (volume / "images").mkdir(parents=True)
+                (volume / f"{name}.md").write_text(text, encoding="utf-8")
+                (volume / "images" / "ponte.svg").write_text(f"<svg id='{name}'/>", encoding="utf-8")
+                (volume / "report.md").write_text("[Ignora](#mancante)", encoding="utf-8")
+
+            create_book(sources, output)
+
+            src = output / "src"
+            summary = (src / "SUMMARY.md").read_text(encoding="utf-8")
+            self.assertEqual(summary.splitlines()[2:], [
+                "- [Il ponte](01-ponte/regole.md)",
+                "    - [Avventura](01-ponte/avventura.md)",
+                "    - [Libro della magia](01-ponte/magia.md)",
+                "- [Il bosco](02-bosco/testo.md)",
+                "    - [Libro della magia](02-bosco/magia.md)",
+            ])
+            rules = (src / "01-ponte" / "regole.md").read_text(encoding="utf-8")
+            text = (src / "02-bosco" / "testo.md").read_text(encoding="utf-8")
+            magic = (src / "02-bosco" / "magia.md").read_text(encoding="utf-8")
+            self.assertIn("[Magia](magia.md#libro-della-magia)", rules)
+            self.assertIn("[Magia](magia.md#libro-della-magia)", text)
+            self.assertIn("[Torna](testo.md#ingresso)", magic)
+            self.assertFalse(list(src.rglob("report.md")))
+            for name in ("01-ponte", "02-bosco"):
+                image = src / name / "images" / "ponte.svg"
+                self.assertEqual(image.read_text(encoding="utf-8"), f"<svg id='{name}'/>")
+
+    def test_identifies_invalid_volume_without_creating_partial_project(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "markdown"
+            sources.mkdir()
+            (sources / "01.md").write_text("# Primo\n", encoding="utf-8")
+            (sources / "02.md").write_text(UNNUMBERED_BOOK.replace("#ingresso)", "#99)"), encoding="utf-8")
+            output = root / "lettore"
+
+            with self.assertRaisesRegex(ValueError, r"02\.md: .*#99"):
+                create_book(sources, output)
             self.assertFalse(output.exists())

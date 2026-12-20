@@ -21,26 +21,40 @@ pagina vengono conservati come immagini. Opzioni utili: `--pages 28-45`,
 `--skip-ornaments`, `--reuse-ocr` (riusa l'OCR e le immagini già calcolati,
 senza richiedere Tesseract) e `--debug`.
 
-## Creare il progetto mdBook
+## Creare il progetto mdBook unico
 
-[`scripts/markdown_to_mdbook.py`](./scripts/markdown_to_mdbook.py) divide il
-Markdown completo in **Regole e indice**, **Avventura** e **Libro della magia**.
-Tutti i paragrafi numerati restano nello stesso capitolo; i link verso altri
-capitoli vengono aggiornati. Il generatore verifica le destinazioni dei link,
-copia le immagini referenziate e include un riquadro richiudibile per 1d6 e 2d6.
+[`scripts/markdown_to_mdbook.py`](./scripts/markdown_to_mdbook.py) raccoglie
+tutti i volumi Markdown sotto `references/md/` in un unico progetto navigabile,
+escludendo i `report.md` di verifica. Per ogni volume separa **Regole e indice**,
+**Avventura** e **Libro della magia** quando riconosce i confini; senza il primo
+paragrafo numerato, mantiene uniti regole e avventura. Verifica i link, copia
+le immagini referenziate in una cartella per volume e include i dadi 1d6 e 2d6.
 
 Da PowerShell, con [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html)
-disponibile nel `PATH` per la build e l'anteprima:
+disponibile nel `PATH` (la CI usa la versione 0.4.52):
 
 ```powershell
-$markdown = 'references\md\<nome>\<nome>.md'
-$book = 'references\mdbook'
-python scripts\markdown_to_mdbook.py $markdown --out $book
-mdbook serve $book --open
+python scripts\markdown_to_mdbook.py references\md
+mdbook serve mdbook --open
 ```
 
-Senza `--out` il progetto viene creato accanto al Markdown, in `<nome>-mdbook`.
-La cartella di destinazione non deve esistere. Per generare l'HTML statico usa
-`mdbook build $book`. Non aggiungere a Git né pubblicare sorgenti e HTML del libro
-se non hai i diritti necessari; un percorso sotto `references` non è protetto
-se la regola `/references/` è commentata nel `.gitignore`.
+Per generare l'HTML statico in `mdbook/book/` usa `mdbook build mdbook`.
+Con `--out` puoi indicare una cartella nuova, esterna alla cartella dei sorgenti.
+Passando un singolo file invece della cartella, l'output predefinito rimane
+`<nome>-mdbook` accanto al file.
+
+## Pubblicare con GitHub Pages
+
+Non pubblicare i volumi senza i diritti necessari, comprese le illustrazioni.
+Una volta verificati i diritti per tutti i file sotto `references/md/`:
+
+1. In **Settings → Pages → Build and deployment**, scegli **GitHub Actions**.
+2. In **Settings → Secrets and variables → Actions → Variables**, imposta
+   la variabile di repository `PUBLISH_BOOKS` a `true`.
+3. In **Actions**, avvia **Pubblica mdBook** su `main`. Le modifiche successive
+   ai volumi o al generatore su `main` aggiornano il sito automaticamente.
+
+Il [workflow](./.github/workflows/pages.yml) carica solo l'HTML e le risorse
+generate da mdBook, non i PDF originali né i report OCR. Non serve commettere
+la cartella `mdbook/`. I file già tracciati sotto `references/` restano visibili
+secondo le impostazioni del repository, indipendentemente da GitHub Pages.

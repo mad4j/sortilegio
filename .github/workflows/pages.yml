@@ -1,0 +1,61 @@
+name: Pubblica mdBook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+      - references/md/**
+      - scripts/markdown_to_mdbook.py
+      - scripts/dadi.js
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_BOOKS == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - name: Installa mdBook
+        run: |
+          archive=mdbook-v0.4.52-x86_64-unknown-linux-gnu.tar.gz
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/rust-lang/mdBook/releases/download/v0.4.52/$archive" \
+            --output "$RUNNER_TEMP/$archive"
+          echo "c0b903f01dd8f4edc644372ad2b80b1fdddd12552d37b6a098657cbd8eddd768  $RUNNER_TEMP/$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/mdbook-bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/mdbook-bin" mdbook
+          echo "$RUNNER_TEMP/mdbook-bin" >> "$GITHUB_PATH"
+      - name: Genera il sito
+        run: |
+          python scripts/markdown_to_mdbook.py references/md --out mdbook
+          mdbook build mdbook
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: mdbook/book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
