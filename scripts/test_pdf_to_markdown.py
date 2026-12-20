@@ -5,7 +5,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from pdf_to_markdown import Block, Figure, Report, add_spread_headings, dice_figure, render_blocks
+from adventure import Report
+from pdf_to_markdown import (
+    Block, Figure, Line, PageResult, Word, add_spread_headings, build_blocks, dice_figure, render_blocks,
+)
 
 
 class PdfToMarkdownTests(unittest.TestCase):
@@ -55,6 +58,26 @@ class PdfToMarkdownTests(unittest.TestCase):
         result = add_spread_headings(blocks)
         self.assertEqual([b.text for b in result if b.kind == "h2"], ["Mappa", "Scheda"])
         self.assertEqual(result[-2].text, "Scheda")
+
+    def test_ocr_uses_number_before_caption_to_start_avventura_and_ignores_bonus(self):
+        def line(text, y, x0=510, x1=590):
+            return Line([Word(text, x0, y, x1, y + 20, 95)])
+
+        page = PageResult(28, W=1100, H=1200, lines=[
+            line("1 (fig. 1)", 70),
+            line("Vai al 511 o al 999. Testo lungo per il margine.", 120, 60, 1040),
+            line("+ 1", 200),
+            line("511 g. 42)", 300),
+            line("Torna al 1. Altro testo lungo per il margine.", 350, 60, 1040),
+        ])
+        report = Report()
+        blocks = build_blocks(page, {"adventure": False, "magic": False})
+        self.assertEqual([block.number for block in blocks if block.kind == "section"], [1, 511])
+        text = "\n".join(render_blocks(blocks, report)[0])
+        self.assertIn("### 1\n\n*(fig. 1)*", text)
+        self.assertIn("Vai al [511](#511) o al 999.", text)
+        self.assertIn("Torna al [1](#1).", text)
+        self.assertEqual(report.missing_links, {(1, 999)})
 
 
 if __name__ == "__main__":

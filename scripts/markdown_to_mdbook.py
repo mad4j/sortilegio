@@ -7,55 +7,125 @@ from pathlib import Path
 import re
 import shutil
 from urllib.parse import unquote
+import warnings
+
+from adventure import OCR_CAPTION, Report, link_number, linkify
 
 
 CHAPTERS = {
-    "testo.md": "Testo",
     "regole.md": "Regole e indice",
     "avventura.md": "Avventura",
     "magia.md": "Libro della magia",
 }
 HEADING = re.compile(r"^(#{1,3}) ([^\n]+)$", re.MULTILINE)
+OCR_MARKER = re.compile(r"^(?P<kind>##|>|-)[ \t]+(?P<label>[^\n]+)$", re.MULTILINE)
+NUMBERED_PARAGRAPH = re.compile(r"^### [0-9]{1,3}[ \t]*$", re.MULTILINE)
+SPELL_TABLE = re.compile(
+    r"^(?P<header>\|(?: [A-Z]{3} \|){2,}\n\|(?:---\|){2,}\n)"
+    r"(?P<numbers>\|(?: [0-9]{3} \|){2,})$(?!\n\|)",
+    re.MULTILINE,
+)
 FRAGMENT = re.compile(r"(?<!!)\]\(#([^\s)]+)\)")
 IMAGE = re.compile(r"!\[[^\]\n]*\]\((images/[^\s)]+)\)")
 
 
-def chapter_starts(text: str, headings: list[re.Match[str]]) -> list[tuple[str, int]]:
+def chapter_starts(text: str, headings: list[re.Match[str]]) -> tuple[int, int, int]:
     magic = [
         h.start() for h in headings
         if h.group(1) == "##" and h.group(2).strip().casefold() == "libro della magia"
     ]
-    if len(magic) > 1:
-        raise ValueError("Più di un titolo «## Libro della magia».")
+    if len(magic) != 1:
+        raise ValueError("Atteso un solo titolo «## Libro della magia».")
 
-    end = magic[0] if magic else len(text)
+    end = magic[0]
     first = next(
-        (i for i, h in enumerate(headings)
+        (h.start() for h in headings
          if h.start() < end and h.group(1) == "###" and h.group(2).strip() == "1"),
         None,
     )
-    starts = [("testo.md", 0)]
-    if first is not None:
-        start = headings[first].start()
-        if first > 0:
-            previous = headings[first - 1]
-            if previous.group(1) == "##" and not text[previous.end():start].strip():
-                start = previous.start()
-        starts = [("regole.md", 0), ("avventura.md", start)] if text[:start].strip() else [("avventura.md", 0)]
-    if magic and text[:end].strip():
-        starts.append(("magia.md", end))
-    return starts
+    if first is None:
+        # Nei volumi non numerati dall'OCR, il paragrafo 1 è rimasto unito alla didascalia.
+        openings = [
+            marker.start()
+            for marker in OCR_MARKER.finditer(text, 0, end)
+            if (caption := OCR_CAPTION.fullmatch(marker["label"].strip())) and caption["number"] == "1"
+        ]
+        if len(openings) != 1:
+            raise ValueError("Inizio dell'avventura non riconosciuto o ambiguo prima del Libro della magia.")
+        first = openings[0]
+
+    previous = next((h for h in reversed(headings) if h.start() < first), None)
+    if previous is not None and previous.group(1) == "##" and not text[previous.end():first].strip():
+        first = previous.start()
+    if not text[:first].strip():
+        raise ValueError("Non ci sono regole o indice prima dell'avventura.")
+    return 0, first, end
 
 
-def split_book(text: str) -> dict[str, str]:
+def link_spell_tables(text: str, src: int, targets: set[int], report: Report) -> str:
+    def replace_table(match: re.Match[str]) -> str:
+        codes, separator = match["header"].splitlines()
+        numbers = match["numbers"]
+        if codes.count("|") != separator.count("|") or codes.count("|") != numbers.count("|"):
+            return match[0]
+        return match["header"] + re.sub(r"[0-9]{3}", lambda m: link_number(m[0], src, targets, report), numbers)
+
+    return SPELL_TABLE.sub(replace_table, text)
+
+
+def restore_ocr_paragraphs(text: str, report: Report) -> str:
+    candidates: list[tuple[int, re.Match[str], str | None]] = []
+    for marker in OCR_MARKER.finditer(text):
+        label = marker["label"].strip()
+        if caption := OCR_CAPTION.fullmatch(label):
+            candidates.append((int(caption["number"]), marker, caption["figure"]))
+        elif marker["kind"] == ">" and re.fullmatch(r"[0-9]{1,3}", label):
+            candidates.append((int(label), marker, None))
+        elif marker["kind"] == ">" and re.fullmatch(r"[0-9]{1,2}%", label):
+            candidates.append((int(label[:-1]) * 10, marker, None))
+
+    # Il simbolo % vale 0 solo se i due paragrafi adiacenti confermano il numero.
+    sections = [
+        (number, marker, figure)
+        for i, (number, marker, figure) in enumerate(candidates)
+        if not marker["label"].strip().endswith("%")
+        or (0 < i < len(candidates) - 1 and candidates[i - 1][0] == number - 1 and candidates[i + 1][0] == number + 1)
+    ]
+    numbers = [number for number, _, _ in sections]
+    targets = set(numbers)
+    if not numbers or numbers[0] != 1 or numbers != sorted(targets):
+        raise ValueError("Numerazione OCR dei paragrafi ambigua.")
+    missing = sorted(set(range(1, numbers[-1])) - targets)
+    if missing:
+        report.warn("Paragrafi senza intestazione: " + ", ".join(map(str, missing)))
+
+    output = [text[:sections[0][1].start()]]
+    ends = [marker.start() for _, marker, _ in sections[1:]] + [len(text)]
+    for (number, marker, figure), end in zip(sections, ends):
+        output.append(f"### {number}")
+        if figure is not None:
+            output.append(f"\n\n*(fig. {figure})*")
+        body = linkify(text[marker.end():end], number, targets, report)
+        output.append(link_spell_tables(body, number, targets, report))
+    return "".join(output)
+
+
+def split_book(text: str, *, source: Path | None = None) -> dict[str, str]:
     if not text.strip():
         raise ValueError("Il Markdown è vuoto.")
     starts = chapter_starts(text, list(HEADING.finditer(text)))
-    ends = [start for _, start in starts[1:]] + [len(text)]
     pieces = {
         filename: text[start:end]
-        for (filename, start), end in zip(starts, ends)
+        for filename, start, end in zip(CHAPTERS, starts, (*starts[1:], len(text)))
     }
+    if not NUMBERED_PARAGRAPH.search(pieces["avventura.md"]):
+        report = Report()
+        pieces["avventura.md"] = restore_ocr_paragraphs(pieces["avventura.md"], report)
+        if report.missing_links:
+            targets = sorted({number for _, number in report.missing_links})
+            report.warn("Riferimenti senza destinazione lasciati come testo: " + ", ".join(map(str, targets)))
+        if report.warnings:
+            warnings.warn(f"{source or 'Avventura'}: {'; '.join(report.warnings)}", stacklevel=2)
     anchors: dict[str, str] = {}
     seen: Counter[str] = Counter()
 
@@ -76,7 +146,7 @@ def split_book(text: str) -> dict[str, str]:
 
         pieces[filename] = HEADING.sub(assign_anchor, body)
 
-    missing = {unquote(link) for link in FRAGMENT.findall(text)} - anchors.keys()
+    missing = {unquote(link) for body in pieces.values() for link in FRAGMENT.findall(body)} - anchors.keys()
     if missing:
         raise ValueError("Link senza destinazione: " + ", ".join(f"#{link}" for link in sorted(missing)))
 
@@ -93,7 +163,7 @@ def split_book(text: str) -> dict[str, str]:
 
 def read_volume(source: Path) -> tuple[str, dict[str, str], dict[Path, Path]]:
     text = source.read_text(encoding="utf-8-sig")
-    chapters = split_book(text)
+    chapters = split_book(text, source=source)
     heading = HEADING.match(text.lstrip())
     title = heading.group(2).strip() if heading and heading.group(1) == "#" else source.stem
 
@@ -123,6 +193,9 @@ def create_book(source: Path, output: Path) -> None:
 
     title = "Sortilegio"
     summary = ["# Summary", ""]
+    landing = [f"# {title}", ""]
+    if collection:
+        summary.extend(["[Volumi](volumi.md)", ""])
     chapters: dict[Path, str] = {}
     images: dict[Path, Path] = {}
     folders: set[str] = set()
@@ -147,8 +220,12 @@ def create_book(source: Path, output: Path) -> None:
             label = label.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
             indent = "    " if collection and index > 0 else ""
             summary.append(f"{indent}- [{label}]({relative.as_posix()})")
+            if collection and index == 0:
+                landing.append(f"- [{label}]({relative.as_posix()})")
         images.update((folder / relative, original) for relative, original in volume_images.items())
 
+    if collection:
+        chapters[Path("volumi.md")] = "\n".join(landing) + "\n"
     output.mkdir(parents=True, exist_ok=False)
     src = output / "src"
     src.mkdir()

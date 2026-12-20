@@ -42,8 +42,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
+from adventure import OCR_CAPTION, Report, link_number, linkify
+
 REF_WIDTH = 1100  # larghezza (px) a cui sono tarate le soglie; le altre scale in proporzione
-MAX_SECTION = 456
+SECTION_COUNTS = {1: 456, 2: 511, 3: 498, 4: 799}
 BACK_MATTER = ("collane", "libro fantasy", "librofantasy", "rolegame", "catalogo", "stampare", "kata kumbas",
                "giochi di ruolo", "atlantide", "amico lettore", "edizioni e. elle")
 EIGHT = np.ones((3, 3), bool)
@@ -803,16 +805,18 @@ def build_blocks(res: PageResult, state: dict) -> list[Block]:
             continue
         ln: Line = obj
         text = tidy(ln.text)
-        # numero di paragrafo (centrato, solo cifre; i granelli attorno alle cifre vengono ignorati)
+        # Il numero centrato può essere stato unito alla didascalia della figura.
+        caption = OCR_CAPTION.fullmatch(text)
         core = re.sub(r"^\W+|\W+$", "", text)
-        cand = core.translate(DIGIT_FIX) if len(core) <= 3 and centered(ln, 0.12) else core
-        if re.fullmatch(r"\d{1,3}", cand) and centered(ln, 0.12):
-            starts = not state["adventure"] and cand == "1" and ln.y0 < 0.3 * H
-            if starts or (state["adventure"] and not state["magic"]):
+        cand = caption["number"] if caption else core.translate(DIGIT_FIX) if len(core) <= 3 else core
+        if not state["magic"] and not text.startswith("+") and re.fullmatch(r"\d{1,3}", cand) and centered(ln, 0.12):
+            if state["adventure"] or (cand == "1" and ln.y0 < 0.3 * H):
                 flush()
                 prev = None
                 state["adventure"] = True
                 blocks.append(Block("section", text=cand, page=page_no, number=int(cand)))
+                if caption:
+                    blocks.append(Block("para", f"*(fig. {caption['figure']})*", page=page_no))
                 continue
         if state["magic"] and CODE_RE.fullmatch(text) and centered(ln, 0.2):
             flush()
@@ -906,44 +910,10 @@ def build_blocks(res: PageResult, state: dict) -> list[Block]:
 # ----------------------------------------------------------------------------
 # Assemblaggio: numerazione, immagini, rendering
 # ----------------------------------------------------------------------------
-LINK_RE = re.compile(
-    r"(?P<pre>\b(?:vai|va[:;]?|andando|andare|torna|torni|tornare|ritorna|ritorni|ritornare|riprendi|continua|prosegui|procedi|passa|ripartendo)"
-    r"\s+(?:al|all['’]|alla)\s*)(?P<n>\d{1,3})\b(?!\s*(?:del secondo volume|punti|punto|pezzi))", re.I)
-ITEM_RE = re.compile(r"(?P<pre>\b(?:la pozione|lo spadone|il flauto|l[’']ascia|la borsa di denti|il gioiello)\s+)(?P<n>\d{1,3})\b", re.I)
-LOOSE_RE = re.compile(r"\b(?:al|all['’])\s*(\d{1,3})\b")
-ALT_RE = re.compile(r"(?P<pre>\]\(#\d+\)\s+(?:o|oppure)\s+(?:al|all['’])\s*)(?P<n>\d{1,3})\b")
 STAT_RE = re.compile(r"^(?P<name>.+?)\s+Abilit[àa]\s*(?P<ab>\d+)\s+Resistenza\s*(?P<re>\d+)$", re.I)
 
 
-class Report:
-    def __init__(self) -> None:
-        self.warnings: list[str] = []
-        self.links: list[tuple[int, int]] = []
-        self.loose: list[str] = []
-
-    def warn(self, msg: str) -> None:
-        self.warnings.append(msg)
-
-
-def linkify(text: str, src: int, report: Report) -> str:
-    def repl(m):
-        n = int(m.group("n"))
-        if not 1 <= n <= MAX_SECTION:
-            report.warn(f"paragrafo {src}: riferimento fuori intervallo «{m.group(0)}»")
-            return m.group(0)
-        report.links.append((src, n))
-        return f"{m.group('pre')}[{n}](#{n})"
-
-    linked = {m.start("n") for m in LINK_RE.finditer(text)}
-    for m in LOOSE_RE.finditer(text):
-        if m.start(1) not in linked and not re.search(r"(?:\bo|\boppure)\s+(?:al|all['’])\s*$", text[:m.start(1)]):
-            report.loose.append(f"paragrafo {src}: «…{text[max(0, m.start() - 25):m.end() + 25]}…»")
-    out = ITEM_RE.sub(repl, LINK_RE.sub(repl, text))
-    # «andando al 125 o al 226»: la seconda alternativa eredita il verbo della prima
-    return ALT_RE.sub(repl, out)
-
-
-def number_sections(blocks: list[Block], report: Report) -> None:
+def number_sections(blocks: list[Block], report: Report, expected_total: int | None) -> None:
     """Rende la numerazione dei paragrafi strettamente sequenziale, correggendo gli errori di OCR."""
     secs = [b for b in blocks if b.kind == "section"]
     expected = 1
@@ -965,8 +935,8 @@ def number_sections(blocks: list[Block], report: Report) -> None:
         expected = b.number + 1
         b.text = str(b.number)
     last = secs[-1].number if secs else 0
-    if last != MAX_SECTION:
-        report.warn(f"ultimo paragrafo riconosciuto: {last} (attesi {MAX_SECTION})")
+    if expected_total is not None and last != expected_total:
+        report.warn(f"ultimo paragrafo riconosciuto: {last} (attesi {expected_total})")
 
 
 def defer_midsection_images(blocks: list[Block]) -> list[Block]:
@@ -1013,9 +983,9 @@ def slugify(title: str) -> str:
     return s.replace(" ", "-")
 
 
-def render_rows(rows: list[list[str]], src: int | None, report: Report) -> list[str]:
+def render_rows(rows: list[list[str]], src: int | None, targets: set[int], report: Report) -> list[str]:
     def lk(t: str) -> str:
-        return linkify(t, src, report) if src else t
+        return linkify(t, src, targets, report) if src else t
 
     out: list[str] = []
     stats = [STAT_RE.match(" ".join(r)) for r in rows]
@@ -1036,6 +1006,7 @@ def render_rows(rows: list[list[str]], src: int | None, report: Report) -> list[
 def render_blocks(blocks: list[Block], report: Report) -> tuple[list[str], dict[str, int]]:
     lines: list[str] = []
     cur: int | None = None
+    targets = {b.number for b in blocks if b.kind == "section"}
     slugs_seen: dict[str, int] = {}
     heading_slug: dict[str, str] = {}
     for b in blocks:
@@ -1056,11 +1027,11 @@ def render_blocks(blocks: list[Block], report: Report) -> tuple[list[str], dict[
         elif b.kind == "h3":
             lines += ["", f"### {b.text}", ""]
         elif b.kind == "para":
-            lines += [linkify(b.text, cur, report) if cur else b.text, ""]
+            lines += [linkify(b.text, cur, targets, report) if cur else b.text, ""]
         elif b.kind == "quote":
             lines += ["> " + "  \n> ".join(b.rows), ""]
         elif b.kind == "list":
-            lines += render_rows(b.rows, cur, report) + [""]
+            lines += render_rows(b.rows, cur, targets, report) + [""]
         elif b.kind == "index":
             for (title,) in b.rows:
                 key = re.sub(r"\W+", " ", title.lower()).strip()
@@ -1072,11 +1043,7 @@ def render_blocks(blocks: list[Block], report: Report) -> tuple[list[str], dict[
                 codes, nums = b.rows
                 lines.append("| " + " | ".join(codes) + " |")
                 lines.append("|" + "|".join("---" for _ in codes) + "|")
-                cells = []
-                for n in nums:
-                    if cur:
-                        report.links.append((cur, int(n)))
-                    cells.append(f"[{n}](#{n})" if cur else n)
+                cells = [link_number(n, cur, targets, report) if cur else n for n in nums]
                 lines += ["| " + " | ".join(cells) + " |", ""]
             else:
                 rows = [[c.replace("|", "\\|") for c in r] for r in b.rows]
@@ -1168,6 +1135,8 @@ def main() -> None:
     args = ap.parse_args()
 
     stem = clean_title(args.pdf.stem)
+    volume = re.match(r"Sortilegio\s*-\s*0?([1-4])\s*-", stem, re.IGNORECASE)
+    expected_total = SECTION_COUNTS[int(volume[1])] if volume else None
     slug = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
     out = args.out or Path(__file__).resolve().parent.parent / "references" / "md" / slug
     cache = out / "pages.pickle"
@@ -1276,7 +1245,7 @@ def main() -> None:
         figures_used.append(f)
     blocks = defer_midsection_images(add_spread_headings(final))
 
-    number_sections(blocks, report)
+    number_sections(blocks, report, expected_total)
     md_lines, _ = render_blocks(blocks, report)
     body = [f"# {stem}", ""]
     text = "\n".join(body + md_lines)
@@ -1302,20 +1271,22 @@ def main() -> None:
         uniq_figs.setdefault(e["fig"].file, e["fig"])
     sheets = make_contact_sheets([f for f in uniq_figs.values() if f.role not in ("cover", "dice")], out)
 
-    write_report(out / "report.md", stem, args, blocks, report, page_dice, results, uniq_figs, registry, sheets, dropped_tail, left)
+    write_report(out / "report.md", stem, args, blocks, report, expected_total, page_dice, results, uniq_figs,
+                 registry, sheets, dropped_tail, left)
     print(f"\nFatto: {md_path}\nVerifiche: {out / 'report.md'}", file=sys.stderr)
 
 
-def write_report(path, stem, args, blocks, report, page_dice, results, figs, registry, sheets, dropped_tail, spreads):
+def write_report(path, stem, args, blocks, report, expected_total, page_dice, results, figs, registry, sheets, dropped_tail, spreads):
     sec_nums = [b.number for b in blocks if b.kind == "section"]
     present = set(sec_nums)
-    missing = [n for n in range(1, MAX_SECTION + 1) if n not in present]
+    total = expected_total if expected_total is not None else max(present, default=0)
+    missing = [n for n in range(1, total + 1) if n not in present]
     inbound = {n for _, n in report.links}
-    orphans = [n for n in range(2, MAX_SECTION + 1) if n in present and n not in inbound]
+    orphans = sorted(present - inbound - {1})
     bad_dice = {p: d for p, d in page_dice.items() if d not in (0, 2)}
     L = [f"# Report di conversione: {stem}", ""]
     L += ["## Riepilogo", "",
-          f"- paragrafi riconosciuti: {len(present)}/{MAX_SECTION}; mancanti: {missing or 'nessuno'}",
+          f"- paragrafi riconosciuti: {len(present)}/{total}; mancanti: {missing or 'nessuno'}",
           f"- riferimenti incrociati collegati: {len(report.links)}",
           f"- dadi rilevati: {sum(page_dice.values())} in {sum(1 for d in page_dice.values() if d)} pagine",
           f"- immagini: {sum(1 for f in figs.values() if f.role not in ('ornament', 'cover', 'spread', 'dice'))} illustrazioni, "
@@ -1326,6 +1297,8 @@ def write_report(path, stem, args, blocks, report, page_dice, results, figs, reg
           "Alcuni sono legittimi (raggiunti con calcoli o incantesimi); gli altri possono indicare un numero letto male.", "",
           ", ".join(map(str, orphans)) or "nessuno", ""]
     L += ["## Riferimenti «al N» non collegati (da controllare)", ""] + ([f"- {x}" for x in report.loose] or ["- nessuno"]) + [""]
+    L += ["## Riferimenti a paragrafi senza destinazione", ""]
+    L += ([f"- {source} → {target}" for source, target in sorted(report.missing_links)] or ["- nessuno"]) + [""]
     L += ["## Pagine con un numero anomalo di dadi (1 o più di 2)", "",
           ", ".join(f"p.{p} ({d})" for p, d in sorted(bad_dice.items())) or "nessuna", ""]
     L += ["## Operazioni su ogni immagine (crop / allineamento)", "",

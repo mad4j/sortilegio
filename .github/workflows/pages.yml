@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/pages.yml
       - references/md/**
+      - scripts/adventure.py
       - scripts/markdown_to_mdbook.py
       - scripts/dadi.js
   workflow_dispatch:

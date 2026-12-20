@@ -20,15 +20,21 @@ immagini, con fogli di contatto per il controllo visivo. I dadi a fondo
 pagina vengono conservati come immagini. Opzioni utili: `--pages 28-45`,
 `--skip-ornaments`, `--reuse-ocr` (riusa l'OCR e le immagini già calcolati,
 senza richiedere Tesseract) e `--debug`.
+I numeri di paragrafo uniti a una didascalia vengono riconosciuti anche nella
+scansione; i riferimenti senza un paragrafo corrispondente sono segnalati nel
+report invece di diventare link rotti.
 
 ## Creare il progetto mdBook unico
 
 [`scripts/markdown_to_mdbook.py`](./scripts/markdown_to_mdbook.py) raccoglie
 tutti i volumi Markdown sotto `references/md/` in un unico progetto navigabile,
-escludendo i `report.md` di verifica. Per ogni volume separa **Regole e indice**,
-**Avventura** e **Libro della magia** quando riconosce i confini; senza il primo
-paragrafo numerato, mantiene uniti regole e avventura. Verifica i link, copia
-le immagini referenziate in una cartella per volume e include i dadi 1d6 e 2d6.
+escludendo i `report.md` di verifica. Ogni volume ha tre file: **Regole e indice**
+(`regole.md`), **Avventura** (`avventura.md`) e **Libro della magia** (`magia.md`).
+La pagina iniziale elenca i volumi; ciascuno mantiene link e immagini nella
+propria cartella. Dai Markdown precedenti il generatore recupera i numeri
+rimasti in citazioni o didascalie OCR e collega i riferimenti nel testo e nelle
+tabelle di incantesimi solo ai paragrafi presenti. I confini mancanti o ambigui
+e i riferimenti non risolti vengono segnalati. Il progetto include i dadi 1d6 e 2d6.
 
 Da PowerShell, con [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html)
 disponibile nel `PATH` (la CI usa la versione 0.4.52):
@@ -39,7 +45,9 @@ mdbook serve mdbook --open
 ```
 
 Per generare l'HTML statico in `mdbook/book/` usa `mdbook build mdbook`.
-Con `--out` puoi indicare una cartella nuova, esterna alla cartella dei sorgenti.
+Se `mdbook/` esiste già, usa `--out "$env:TEMP\sortilegio-mdbook"` e poi
+`mdbook serve "$env:TEMP\sortilegio-mdbook" --open` per provare il nuovo output
+senza sovrascriverlo. La destinazione deve essere nuova ed esterna ai sorgenti.
 Passando un singolo file invece della cartella, l'output predefinito rimane
 `<nome>-mdbook` accanto al file.
 
