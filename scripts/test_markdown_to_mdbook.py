@@ -1,3 +1,4 @@
+import re
 import shutil
 import subprocess
 import tempfile
@@ -11,7 +12,11 @@ BOOK = """# Il ponte
 
 ## Indice
 
-[L'avventura](#lavventura) · [Magia](#libro-della-magia)
+[Introduzione](#introduzione) · [L'avventura](#lavventura) · [Magia](#libro-della-magia)
+
+## Introduzione
+
+Consulta l'[indice](#indice).
 
 ## L'avventura
 
@@ -30,11 +35,15 @@ BOOK = """# Il ponte
 [Inizia](#1)
 """
 
-OCR_BOOK = """# Il bosco
+OCR_BOOK = """# Sortilegio - Il bosco
 
-## Regole
+## Indice
 
 [Ingresso](#ingresso) · [Magia](#libro-della-magia)
+
+## INTRODUZIONE
+
+Istruzioni di prova.
 
 ## Ingresso
 
@@ -49,7 +58,7 @@ OCR_BOOK = """# Il bosco
 
 
 class MarkdownToMdbookTests(unittest.TestCase):
-    def test_creates_three_chapters_with_working_link_targets_and_assets(self):
+    def test_creates_book_start_and_three_chapters_with_links_and_assets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "libro.md"
@@ -64,21 +73,26 @@ class MarkdownToMdbookTests(unittest.TestCase):
 
             src = output / "src"
             summary = (src / "SUMMARY.md").read_text(encoding="utf-8")
+            start = (src / "inizio.md").read_text(encoding="utf-8")
             rules = (src / "regole.md").read_text(encoding="utf-8")
             adventure = (src / "avventura.md").read_text(encoding="utf-8")
             magic = (src / "magia.md").read_text(encoding="utf-8")
             self.assertEqual(summary.splitlines()[2:], [
-                "- [Regole e indice](regole.md)",
-                "- [Avventura](avventura.md)",
-                "- [Libro della magia](magia.md)",
+                "- [Il ponte](inizio.md)",
+                "    - [Introduzione](regole.md)",
+                "    - [Avventura](avventura.md)",
+                "    - [Libro della magia](magia.md)",
             ])
-            self.assertIn("(avventura.md#lavventura)", rules)
-            self.assertIn("(magia.md#libro-della-magia)", rules)
+            self.assertIn("(regole.md#introduzione)", start)
+            self.assertIn("(avventura.md#lavventura)", start)
+            self.assertIn("(magia.md#libro-della-magia)", start)
+            self.assertTrue(rules.startswith("## Introduzione {#introduzione}\n"))
+            self.assertIn("(inizio.md#indice)", rules)
             self.assertTrue(adventure.startswith("## L'avventura {#lavventura}"))
             self.assertIn("### 1 {#1}", adventure)
             self.assertIn("### 2 {#2}", adventure)
             self.assertIn("[Avanti](#2)", adventure)
-            self.assertIn("(regole.md#indice)", adventure)
+            self.assertIn("(inizio.md#indice)", adventure)
             self.assertIn("(avventura.md#1)", magic)
             self.assertEqual((src / "images" / "ponte.svg").read_text(encoding="utf-8"), "<svg/>")
             self.assertFalse((src / "images" / "non-usata.svg").exists())
@@ -90,6 +104,12 @@ class MarkdownToMdbookTests(unittest.TestCase):
     def test_rejects_missing_target(self):
         with self.assertRaisesRegex(ValueError, r"#99"):
             split_book(BOOK.replace("[Avanti](#2)", "[Avanti](#99)"))
+
+    def test_rejects_missing_or_ambiguous_introduction(self):
+        for heading in ("## Premessa", "## Introduzione\n\n## Introduzione"):
+            with self.subTest(heading=heading):
+                with self.assertRaisesRegex(ValueError, "un solo titolo .*Introduzione"):
+                    split_book(BOOK.replace("## Introduzione", heading))
 
     def test_rejects_missing_image_before_writing(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -117,25 +137,29 @@ class MarkdownToMdbookTests(unittest.TestCase):
             src = output / "src"
             summary = (src / "SUMMARY.md").read_text(encoding="utf-8")
             self.assertEqual(summary.splitlines()[2:], [
-                "[Volumi](volumi.md)",
+                "[Sortilegio](volumi.md)",
                 "",
-                "- [Il ponte](01-ponte/regole.md)",
+                "- [Il ponte](01-ponte/inizio.md)",
+                "    - [Introduzione](01-ponte/regole.md)",
                 "    - [Avventura](01-ponte/avventura.md)",
                 "    - [Libro della magia](01-ponte/magia.md)",
-                "- [Il bosco](02-bosco/regole.md)",
+                "- [Il bosco](02-bosco/inizio.md)",
+                "    - [Introduzione](02-bosco/regole.md)",
                 "    - [Avventura](02-bosco/avventura.md)",
                 "    - [Libro della magia](02-bosco/magia.md)",
             ])
-            rules = (src / "01-ponte" / "regole.md").read_text(encoding="utf-8")
-            forest_rules = (src / "02-bosco" / "regole.md").read_text(encoding="utf-8")
+            start = (src / "01-ponte" / "inizio.md").read_text(encoding="utf-8")
+            forest_start = (src / "02-bosco" / "inizio.md").read_text(encoding="utf-8")
             forest_adventure = (src / "02-bosco" / "avventura.md").read_text(encoding="utf-8")
             magic = (src / "02-bosco" / "magia.md").read_text(encoding="utf-8")
-            self.assertIn("[Magia](magia.md#libro-della-magia)", rules)
-            self.assertIn("[Magia](magia.md#libro-della-magia)", forest_rules)
-            self.assertIn("[Ingresso](avventura.md#ingresso)", forest_rules)
+            self.assertIn("[Magia](magia.md#libro-della-magia)", start)
+            self.assertIn("[Magia](magia.md#libro-della-magia)", forest_start)
+            self.assertIn("[Ingresso](avventura.md#ingresso)", forest_start)
             self.assertTrue(forest_adventure.startswith("## Ingresso {#ingresso}"))
             self.assertIn("[Torna](avventura.md#ingresso)", magic)
-            self.assertIn("[Il ponte](01-ponte/regole.md)", (src / "volumi.md").read_text(encoding="utf-8"))
+            landing = (src / "volumi.md").read_text(encoding="utf-8")
+            self.assertIn("## [Il ponte](01-ponte/inizio.md)\n\n- [Introduzione](01-ponte/regole.md)", landing)
+            self.assertIn("## [Il bosco](02-bosco/inizio.md)\n\n- [Introduzione](02-bosco/regole.md)", landing)
             self.assertFalse(list(src.rglob("report.md")))
             for name in ("01-ponte", "02-bosco"):
                 image = src / name / "images" / "ponte.svg"
@@ -155,11 +179,11 @@ class MarkdownToMdbookTests(unittest.TestCase):
             self.assertFalse(output.exists())
 
     def test_splits_at_ocr_caption_without_adjacent_heading(self):
-        rules = "# Volume\n\n## Indice\n\n- 1\n\nRegole di prova.\n\n"
+        rules = "# Volume\n\n## Indice\n\n- 1\n\n## Introduzione\n\nRegole di prova.\n\n"
         for opening in ("- 1 — 1)", "> 1 fig 1)"):
             with self.subTest(opening=opening):
                 chapters = split_book(f"{rules}{opening}\n\nTesto.\n\n## Libro della magia\n")
-                self.assertEqual(tuple(chapters), ("regole.md", "avventura.md", "magia.md"))
+                self.assertEqual(tuple(chapters), ("inizio.md", "regole.md", "avventura.md", "magia.md"))
                 self.assertIn("Regole di prova.", chapters["regole.md"])
                 self.assertTrue(chapters["avventura.md"].startswith("### 1 {#1}\n\n*(fig. 1)*"))
 
@@ -193,27 +217,60 @@ class MarkdownToMdbookTests(unittest.TestCase):
         self.assertIn("| ORO | Dadi |\n|---|---|\n| 001 | 002 |", adventure)
 
     @unittest.skipUnless(shutil.which("mdbook"), "mdBook non installato")
-    def test_build_resolves_first_volume_links_from_a_root_landing_page(self):
+    def test_build_exposes_all_three_chapters_for_each_volume(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            volume = root / "markdown" / "ponte"
-            (volume / "images").mkdir(parents=True)
-            (volume / "ponte.md").write_text(
-                BOOK.replace("## Indice", "![Copertina](images/ponte.svg)\n\n## Indice"), encoding="utf-8"
-            )
-            (volume / "images" / "ponte.svg").write_text("<svg/>", encoding="utf-8")
+            sources = root / "markdown"
+            for index in range(1, 5):
+                name = f"{index:02d}-volume"
+                volume = sources / name
+                (volume / "images").mkdir(parents=True)
+                text = (
+                    BOOK.replace("# Il ponte", "# Sortilegio - Volume 1").replace(
+                        "## Indice", "![Copertina](images/ponte.svg)\n\n## Indice"
+                    )
+                    if index == 1
+                    else OCR_BOOK.replace("Il bosco", f"Volume {index}").replace("[Ingresso](#ingresso) · ", "")
+                )
+                (volume / f"{name}.md").write_text(text, encoding="utf-8")
+                (volume / "images" / "ponte.svg").write_text("<svg/>", encoding="utf-8")
             output = root / "lettore"
-            create_book(volume.parent, output)
+            create_book(sources, output)
 
             subprocess.run(["mdbook", "build", str(output)], check=True, capture_output=True)
 
             site = output / "book"
             home = (site / "index.html").read_text(encoding="utf-8")
-            first = site / "ponte" / "regole.html"
-            rules = first.read_text(encoding="utf-8")
-            self.assertIn('href="ponte/regole.html"', home)
+            self.assertIn('const default_light_theme = "light";', home)
+            self.assertIn('const default_dark_theme = "light";', home)
+            self.assertRegex(home, r"#theme-toggle,\s*#theme-list\s*\{\s*display:\s*none;")
+            self.assertLess(home.index('localStorage.removeItem("mdbook-theme")'), home.index("const default_theme ="))
+            toc = (site / "toc.html").read_text(encoding="utf-8")
+            links = re.findall(r'<a href="([^"]+)"[^>]*>(?:<strong[^>]*>[^<]+</strong>\s*)?([^<]+)</a>', toc)
+            expected = [("volumi.html", "Sortilegio")]
             self.assertNotIn('src="images/ponte.svg"', home)
-            self.assertIn('src="images/ponte.svg"', rules)
-            self.assertIn('href="avventura.html#lavventura"', rules)
+            for index in range(1, 5):
+                name = f"{index:02d}-volume"
+                with self.subTest(volume=name):
+                    volume_links = [
+                        (f"{name}/inizio.html", f"Volume {index}"),
+                        (f"{name}/regole.html", "Introduzione"),
+                        (f"{name}/avventura.html", "Avventura"),
+                        (f"{name}/magia.html", "Libro della magia"),
+                    ]
+                    expected.extend(volume_links)
+                    for path, label in volume_links:
+                        self.assertIn(f'href="{path}">{label}</a>', home)
+                        self.assertTrue((site / path).is_file())
+                    chapter = site / name
+                    rules = (chapter / "regole.html").read_text(encoding="utf-8")
+                    self.assertRegex(rules, r'<main>\s*<h2 id="introduzione">')
+                    self.assertIn('href="avventura.html">Inizia', rules)
+                    self.assertIn('id="1"', (chapter / "avventura.html").read_text(encoding="utf-8"))
+            self.assertEqual(links, expected)
+            first = site / "01-volume" / "inizio.html"
+            start = first.read_text(encoding="utf-8")
+            self.assertIn('src="images/ponte.svg"', start)
+            self.assertIn('href="regole.html#introduzione"', start)
+            self.assertIn('href="avventura.html#lavventura"', start)
             self.assertTrue((first.parent / "images" / "ponte.svg").is_file())
-            self.assertTrue((first.parent / "avventura.html").is_file())

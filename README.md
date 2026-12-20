@@ -28,13 +28,17 @@ report invece di diventare link rotti.
 
 [`scripts/markdown_to_mdbook.py`](./scripts/markdown_to_mdbook.py) raccoglie
 tutti i volumi Markdown sotto `references/md/` in un unico progetto navigabile,
-escludendo i `report.md` di verifica. Ogni volume ha tre file: **Regole e indice**
+escludendo i `report.md` di verifica. Ogni volume ha tre sezioni: **Regole**
 (`regole.md`), **Avventura** (`avventura.md`) e **Libro della magia** (`magia.md`).
-La pagina iniziale elenca i volumi; ciascuno mantiene link e immagini nella
-propria cartella. Dai Markdown precedenti il generatore recupera i numeri
+La pagina iniziale **Sortilegio** e il menu laterale mostrano le tre sezioni
+sotto il titolo di ciascun volume, senza il prefisso `Sortilegio - `. Il titolo
+apre la copertina e l'indice (`inizio.md`); **Introduzione** apre direttamente
+la sezione delle regole. Ogni pagina delle regole ha anche un link
+**Inizia l'avventura**. Ciascun volume mantiene link e immagini nella propria
+cartella. Dai Markdown precedenti il generatore recupera i numeri
 rimasti in citazioni o didascalie OCR e collega i riferimenti nel testo e nelle
 tabelle di incantesimi solo ai paragrafi presenti. I confini mancanti o ambigui
-e i riferimenti non risolti vengono segnalati. Il progetto include i dadi 1d6 e 2d6.
+e i riferimenti non risolti vengono segnalati. Il pannello Dadi mostra due dadi casuali all'apertura; un clic sui dadi li rilancia.
 
 Da PowerShell, con [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html)
 disponibile nel `PATH` (la CI usa la versione 0.4.52):
@@ -43,6 +47,9 @@ disponibile nel `PATH` (la CI usa la versione 0.4.52):
 python scripts\markdown_to_mdbook.py references\md
 mdbook serve mdbook --open
 ```
+
+Il libro usa solo il tema chiaro, anche se il sistema preferisce il tema scuro.
+Il selettore non viene mostrato.
 
 Per generare l'HTML statico in `mdbook/book/` usa `mdbook build mdbook`.
 Se `mdbook/` esiste già, usa `--out "$env:TEMP\sortilegio-mdbook"` e poi

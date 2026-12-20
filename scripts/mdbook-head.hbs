@@ -1,0 +1,49 @@
+<style>
+    #theme-toggle, #theme-list {
+        display: none;
+    }
+
+    /* mdBook 0.4.52 applica una palette scura di fallback senza JavaScript. */
+    @media (prefers-color-scheme: dark) {
+        html.light:not(.js) {
+            --bg: #fff;
+            --fg: #000;
+            --sidebar-bg: #fafafa;
+            --sidebar-fg: #000;
+            --sidebar-non-existant: #aaa;
+            --sidebar-active: #1f1fff;
+            --sidebar-spacer: #f4f4f4;
+            --scrollbar: #8f8f8f;
+            --icons: #747474;
+            --icons-hover: #000;
+            --links: #20609f;
+            --inline-code-color: #301900;
+            --theme-popup-bg: #fafafa;
+            --theme-popup-border: #ccc;
+            --theme-hover: #e6e6e6;
+            --quote-bg: hsl(197, 37%, 96%);
+            --quote-border: hsl(197, 37%, 91%);
+            --table-border-color: hsl(0, 0%, 95%);
+            --table-header-bg: hsl(0, 0%, 80%);
+            --table-alternate-bg: hsl(0, 0%, 97%);
+            --searchbar-bg: #fafafa;
+            --searchresults-border-color: #888;
+            --searchresults-li-bg: #e4f2fe;
+            --search-mark-bg: #a2cff5;
+            --color-scheme: light;
+            --copy-button-filter: invert(45.49%);
+            --copy-button-filter-hover: invert(14%) sepia(93%) saturate(4250%) hue-rotate(243deg) brightness(99%) contrast(130%);
+        }
+    }
+</style>
+<script>
+    // Elimina la vecchia scelta prima che mdBook inizializzi il tema.
+    try {
+        const savedTheme = localStorage.getItem("mdbook-theme");
+        if (savedTheme !== null && savedTheme !== "light") {
+            localStorage.removeItem("mdbook-theme");
+        }
+    } catch (error) {
+        if (error.name !== "SecurityError") throw error;
+    }
+</script>

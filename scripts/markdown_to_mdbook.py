@@ -12,8 +12,9 @@ import warnings
 from adventure import OCR_CAPTION, Report, link_number, linkify
 
 
+START_PAGE = "inizio.md"
 CHAPTERS = {
-    "regole.md": "Regole e indice",
+    "regole.md": "Introduzione",
     "avventura.md": "Avventura",
     "magia.md": "Libro della magia",
 }
@@ -29,7 +30,7 @@ FRAGMENT = re.compile(r"(?<!!)\]\(#([^\s)]+)\)")
 IMAGE = re.compile(r"!\[[^\]\n]*\]\((images/[^\s)]+)\)")
 
 
-def chapter_starts(text: str, headings: list[re.Match[str]]) -> tuple[int, int, int]:
+def chapter_starts(text: str, headings: list[re.Match[str]]) -> tuple[int, int, int, int]:
     magic = [
         h.start() for h in headings
         if h.group(1) == "##" and h.group(2).strip().casefold() == "libro della magia"
@@ -57,9 +58,13 @@ def chapter_starts(text: str, headings: list[re.Match[str]]) -> tuple[int, int, 
     previous = next((h for h in reversed(headings) if h.start() < first), None)
     if previous is not None and previous.group(1) == "##" and not text[previous.end():first].strip():
         first = previous.start()
-    if not text[:first].strip():
-        raise ValueError("Non ci sono regole o indice prima dell'avventura.")
-    return 0, first, end
+    introductions = [
+        h.start() for h in headings
+        if h.start() < first and h.group(1) == "##" and h.group(2).strip().casefold() == "introduzione"
+    ]
+    if len(introductions) != 1 or not text[:introductions[0]].strip():
+        raise ValueError("Atteso un solo titolo «## Introduzione» tra l'inizio del libro e l'avventura.")
+    return 0, introductions[0], first, end
 
 
 def link_spell_tables(text: str, src: int, targets: set[int], report: Report) -> str:
@@ -116,7 +121,7 @@ def split_book(text: str, *, source: Path | None = None) -> dict[str, str]:
     starts = chapter_starts(text, list(HEADING.finditer(text)))
     pieces = {
         filename: text[start:end]
-        for filename, start, end in zip(CHAPTERS, starts, (*starts[1:], len(text)))
+        for filename, start, end in zip((START_PAGE, *CHAPTERS), starts, (*starts[1:], len(text)))
     }
     if not NUMBERED_PARAGRAPH.search(pieces["avventura.md"]):
         report = Report()
@@ -178,6 +183,15 @@ def read_volume(source: Path) -> tuple[str, dict[str, str], dict[Path, Path]]:
     return title, chapters, images
 
 
+def link_to_adventure(rules: str) -> str:
+    link = "**[Inizia l'avventura](avventura.md)**\n\n"
+    heading = HEADING.match(rules)
+    if heading is None:
+        return link + rules
+    body = rules[heading.end():].lstrip("\n")
+    return f"{heading[0]}\n\n{link}{body}"
+
+
 def create_book(source: Path, output: Path) -> None:
     collection = source.is_dir()
     if collection:
@@ -195,7 +209,7 @@ def create_book(source: Path, output: Path) -> None:
     summary = ["# Summary", ""]
     landing = [f"# {title}", ""]
     if collection:
-        summary.extend(["[Volumi](volumi.md)", ""])
+        summary.extend([f"[{title}](volumi.md)", ""])
     chapters: dict[Path, str] = {}
     images: dict[Path, Path] = {}
     folders: set[str] = set()
@@ -211,21 +225,29 @@ def create_book(source: Path, output: Path) -> None:
             volume_title, volume_chapters, volume_images = read_volume(markdown)
         except (OSError, ValueError) as error:
             raise ValueError(f"{markdown}: {error}") from error
+        volume_title = volume_title.removeprefix("Sortilegio - ")
         if not collection:
             title = volume_title
-        for index, (filename, body) in enumerate(volume_chapters.items()):
+        label = volume_title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+        volume_link = f"[{label}]({(folder / START_PAGE).as_posix()})"
+        summary.append(f"- {volume_link}")
+        if collection:
+            landing.extend([f"## {volume_link}", ""])
+        for filename, body in volume_chapters.items():
             relative = folder / filename
-            chapters[relative] = body
-            label = volume_title if collection and index == 0 else CHAPTERS[filename]
-            label = label.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
-            indent = "    " if collection and index > 0 else ""
-            summary.append(f"{indent}- [{label}]({relative.as_posix()})")
-            if collection and index == 0:
-                landing.append(f"- [{label}]({relative.as_posix()})")
+            chapters[relative] = link_to_adventure(body) if filename == "regole.md" else body
+            if filename == START_PAGE:
+                continue
+            entry = f"- [{CHAPTERS[filename]}]({relative.as_posix()})"
+            summary.append(f"    {entry}")
+            if collection:
+                landing.append(entry)
+        if collection:
+            landing.append("")
         images.update((folder / relative, original) for relative, original in volume_images.items())
 
     if collection:
-        chapters[Path("volumi.md")] = "\n".join(landing) + "\n"
+        chapters[Path("volumi.md")] = "\n".join(landing)
     output.mkdir(parents=True, exist_ok=False)
     src = output / "src"
     src.mkdir()
@@ -233,7 +255,7 @@ def create_book(source: Path, output: Path) -> None:
         destination = src / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(body, encoding="utf-8")
-    (src / "SUMMARY.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    (src / "SUMMARY.md").write_text("\n".join(summary).rstrip() + "\n", encoding="utf-8")
     for relative, original in images.items():
         destination = src / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -241,9 +263,13 @@ def create_book(source: Path, output: Path) -> None:
 
     (output / "book.toml").write_text(
         f'[book]\ntitle = {json.dumps(title, ensure_ascii=False)}\nlanguage = "it"\nsrc = "src"\n\n'
-        '[build]\ncreate-missing = false\n\n[output.html]\nadditional-js = ["dadi.js"]\n',
+        '[build]\ncreate-missing = false\n\n[output.html]\n'
+        'default-theme = "light"\npreferred-dark-theme = "light"\nadditional-js = ["dadi.js"]\n',
         encoding="utf-8",
     )
+    theme = output / "theme"
+    theme.mkdir()
+    shutil.copyfile(Path(__file__).with_name("mdbook-head.hbs"), theme / "head.hbs")
     shutil.copyfile(Path(__file__).with_name("dadi.js"), output / "dadi.js")
 
 

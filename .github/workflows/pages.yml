@@ -8,6 +8,7 @@ on:
       - references/md/**
       - scripts/adventure.py
       - scripts/markdown_to_mdbook.py
+      - scripts/mdbook-head.hbs
       - scripts/dadi.js
   workflow_dispatch:
 
