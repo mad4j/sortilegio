@@ -58,6 +58,85 @@ Istruzioni di prova.
 
 
 class MarkdownToMdbookTests(unittest.TestCase):
+    def test_moves_sections_shared_by_all_volumes_into_one_rulebook(self):
+        combat = " ".join(f"parola{n}" for n in range(30))
+        spell = "Crea un dardo di luce che si sprigiona dalla punta delle dita e colpisce il nemico " * 2
+        advert = "Acquista anche gli altri libri della collana e scopri nuove avventure incredibili"
+
+        def volume(title: str, rules: str, extra: str = "") -> str:
+            return (
+                f"# Sortilegio - {title}\n\n## Indice\n\n"
+                "[Combattimenti](#combattimenti) · [Libra](#libra) · [Magia](#libro-della-magia) · [Zap](#zap)\n\n"
+                f"## Introduzione\n\nBenvenuto in {title}.\n\n"
+                f"## Combattimenti\n\n{rules}\n\n![Ornamento](images/ornaments/o.svg)\n\n{extra}"
+                f"## Libra\n\nAiuto specifico di {title}.\n\n"
+                "### 1\n\n[Avanti](#2)\n\n### 2\n\nFine.\n\n"
+                f"## Libro della magia\n\nStudia le formule con cura e attenzione.\n\n### ZAP\n\n{spell}\n"
+            )
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "markdown"
+            texts = {
+                "01-ponte": volume("Il ponte", f"1 {combat}", f"{advert}\n\n"),
+                "02-bosco": volume("Il bosco", f"I {combat}"),
+            }
+            for name, text in texts.items():
+                (sources / name / "images" / "ornaments").mkdir(parents=True)
+                (sources / name / f"{name}.md").write_text(text, encoding="utf-8")
+                (sources / name / "images" / "ornaments" / "o.svg").write_text(name, encoding="utf-8")
+            output = root / "lettore"
+
+            create_book(sources, output)
+
+            src = output / "src"
+            self.assertEqual((src / "SUMMARY.md").read_text(encoding="utf-8").splitlines()[2:], [
+                "[Sortilegio](volumi.md)",
+                "",
+                "- [Introduzione](regolamento/introduzione.md)",
+                "    - [Regolamento](regolamento/regole.md)",
+                "    - [Libro della magia](regolamento/magia.md)",
+                "- [Il ponte](01-ponte/inizio.md)",
+                "    - [Introduzione](01-ponte/regole.md)",
+                "    - [Avventura](01-ponte/avventura.md)",
+                "- [Il bosco](02-bosco/inizio.md)",
+                "    - [Introduzione](02-bosco/regole.md)",
+                "    - [Avventura](02-bosco/avventura.md)",
+            ])
+            rules = (src / "regolamento" / "regole.md").read_text(encoding="utf-8")
+            self.assertEqual(rules.count("## Combattimenti {#combattimenti}"), 1)
+            self.assertIn(f"I {combat}", rules)
+            self.assertNotIn("Libra", rules)
+            self.assertNotIn(advert, rules)
+            self.assertIn("![Ornamento](images/02-bosco/ornaments/o.svg)", rules)
+            self.assertEqual((src / "regolamento" / "images" / "02-bosco" / "ornaments" / "o.svg").read_text(), "02-bosco")
+            magic = (src / "regolamento" / "magia.md").read_text(encoding="utf-8")
+            self.assertIn("### ZAP {#zap}", magic)
+            self.assertIn("## Libro della magia {#libro-della-magia}", magic)
+
+            for name, title in (("01-ponte", "Il ponte"), ("02-bosco", "Il bosco")):
+                volume_rules = (src / name / "regole.md").read_text(encoding="utf-8")
+                self.assertIn(f"Benvenuto in {title}.", volume_rules)
+                self.assertIn(f"Aiuto specifico di {title}.", volume_rules)
+                self.assertNotIn(combat, volume_rules)
+                self.assertFalse((src / name / "magia.md").exists())
+                self.assertFalse((src / name / "appendice.md").exists())
+                self.assertFalse((src / name / "images").exists())
+                start = (src / name / "inizio.md").read_text(encoding="utf-8")
+                self.assertIn("[Combattimenti](../regolamento/regole.md#combattimenti)", start)
+                self.assertIn("[Magia](../regolamento/magia.md#libro-della-magia)", start)
+                self.assertIn("[Zap](../regolamento/magia.md#zap)", start)
+                self.assertIn("[Libra](regole.md#libra)", start)
+            self.assertIn(advert, (src / "01-ponte" / "regole.md").read_text(encoding="utf-8"))
+            landing = (src / "volumi.md").read_text(encoding="utf-8")
+            self.assertTrue(landing.startswith(
+                "# Sortilegio\n\n## [Introduzione](regolamento/introduzione.md)\n\n- [Regolamento](regolamento/regole.md)\n"
+            ))
+            self.assertEqual(
+                (src / "regolamento" / "introduzione.md").read_text(encoding="utf-8"),
+                "# Introduzione\n\n- [Regolamento](regole.md)\n- [Libro della magia](magia.md)\n",
+            )
+
     def test_creates_book_start_and_three_chapters_with_links_and_assets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

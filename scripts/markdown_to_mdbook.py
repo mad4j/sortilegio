@@ -2,10 +2,15 @@
 
 import argparse
 from collections import Counter
+from dataclasses import dataclass
+from difflib import SequenceMatcher
+import itertools
 import json
 from pathlib import Path
+import posixpath
 import re
 import shutil
+import unicodedata
 from urllib.parse import unquote
 import warnings
 
@@ -18,7 +23,23 @@ CHAPTERS = {
     "avventura.md": "Avventura",
     "magia.md": "Libro della magia",
 }
+APPENDIX_PAGE = "appendice.md"
+LABELS = {**CHAPTERS, APPENDIX_PAGE: "Appendice"}
+COMMON_FOLDER = Path("regolamento")
+COMMON_TITLE = "Introduzione"
+COMMON_START_PAGE = "introduzione.md"
+COMMON_PAGES = {"regole.md": "Regolamento", "magia.md": "Libro della magia"}
 HEADING = re.compile(r"^(#{1,3}) ([^\n]+)$", re.MULTILINE)
+ANCHOR_TAG = re.compile(r"[ \t]*\{#[^}\s]+\}")
+ANCHORED_HEADING = re.compile(r"^#{1,3} [^\n]*\{#([^}\s]+)\}[ \t]*$", re.MULTILINE)
+SECTION_START = re.compile(r"^(?=#{1,3} )", re.MULTILINE)
+WORD = re.compile(r"\w+")
+TABLE_ROW = re.compile(r"^\|.*$", re.MULTILINE)
+IMAGE_TAG = re.compile(r"!\[(?P<alt>[^\]\n]*)\]\((?P<path>images/[^\s)]+)\)")
+LINK_TARGET = re.compile(r"\]\([^)]*\)")
+# Confusioni tipiche dell'OCR (1/l/| per i, 0 per o), ignorate nel confronto tra volumi.
+OCR_CONFUSIONS = str.maketrans("1l|!0", "iiiio")
+MAX_SECTION_RUN = 3
 OCR_MARKER = re.compile(r"^(?P<kind>##|>|-)[ \t]+(?P<label>[^\n]+)$", re.MULTILINE)
 NUMBERED_PARAGRAPH = re.compile(r"^### [0-9]{1,3}[ \t]*$", re.MULTILINE)
 SPELL_TABLE = re.compile(
@@ -115,7 +136,7 @@ def restore_ocr_paragraphs(text: str, report: Report) -> str:
     return "".join(output)
 
 
-def split_book(text: str, *, source: Path | None = None) -> dict[str, str]:
+def anchor_book(text: str, *, source: Path | None = None) -> dict[str, str]:
     if not text.strip():
         raise ValueError("Il Markdown è vuoto.")
     starts = chapter_starts(text, list(HEADING.finditer(text)))
@@ -131,44 +152,77 @@ def split_book(text: str, *, source: Path | None = None) -> dict[str, str]:
             report.warn("Riferimenti senza destinazione lasciati come testo: " + ", ".join(map(str, targets)))
         if report.warnings:
             warnings.warn(f"{source or 'Avventura'}: {'; '.join(report.warnings)}", stacklevel=2)
-    anchors: dict[str, str] = {}
     seen: Counter[str] = Counter()
 
     for filename, body in pieces.items():
         def assign_anchor(match: re.Match[str]) -> str:
             title = match.group(2).strip()
             # Riproduce gli ID generati dall'indice OCR, anche per titoli ripetuti.
-            base = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+            base = heading_id(title)
             if not base:
                 return match.group(0)
             repeat = seen[base]
             seen[base] += 1
             anchor = f"{base}-{repeat}" if repeat else base
-            if anchor in anchors:
-                raise ValueError(f"ID di titolo ambiguo: #{anchor}")
-            anchors[anchor] = filename
             return f"{match.group(1)} {title} {{#{anchor}}}"
 
         pieces[filename] = HEADING.sub(assign_anchor, body)
 
+    anchors: dict[str, str] = {}
+    for filename, body in pieces.items():
+        for anchor in ANCHORED_HEADING.findall(body):
+            if anchor in anchors:
+                raise ValueError(f"ID di titolo ambiguo: #{anchor}")
+            anchors[anchor] = filename
     missing = {unquote(link) for body in pieces.values() for link in FRAGMENT.findall(body)} - anchors.keys()
     if missing:
         raise ValueError("Link senza destinazione: " + ", ".join(f"#{link}" for link in sorted(missing)))
-
-    for filename, body in pieces.items():
-        def replace_link(match: re.Match[str]) -> str:
-            target = anchors[unquote(match.group(1))]
-            if target == filename:
-                return match.group(0)
-            return f"]({target}#{match.group(1)})"
-
-        pieces[filename] = FRAGMENT.sub(replace_link, body).strip() + "\n"
     return pieces
 
 
-def read_volume(source: Path) -> tuple[str, dict[str, str], dict[Path, Path]]:
+def heading_id(title: str) -> str:
+    return re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+
+
+def split_book(text: str, *, source: Path | None = None) -> dict[str, str]:
+    pieces = anchor_book(text, source=source)
+    routes = routes_for(pieces, Path())
+    return {
+        filename: route_links(body, Path(filename), routes).strip() + "\n"
+        for filename, body in pieces.items()
+    }
+
+
+def routes_for(pieces: dict[str, str], folder: Path) -> dict[str, tuple[Path, str]]:
+    return {
+        anchor: (folder / filename, anchor)
+        for filename, body in pieces.items()
+        for anchor in ANCHORED_HEADING.findall(body)
+    }
+
+
+def route_links(text: str, page: Path, routes: dict[str, tuple[Path, str]]) -> str:
+    def replace_link(match: re.Match[str]) -> str:
+        old = unquote(match.group(1))
+        target, anchor = routes[old]
+        fragment = match.group(1) if anchor == old else anchor
+        if target == page:
+            return f"](#{fragment})"
+        return f"]({posixpath.relpath(target.as_posix(), page.parent.as_posix())}#{fragment})"
+
+    return FRAGMENT.sub(replace_link, text)
+
+
+@dataclass
+class Volume:
+    title: str
+    pieces: dict[str, str]
+    images: dict[Path, Path]
+
+
+def read_volume(source: Path) -> Volume:
     text = source.read_text(encoding="utf-8-sig")
-    chapters = split_book(text, source=source)
+    pieces = anchor_book(text, source=source)
     heading = HEADING.match(text.lstrip())
     title = heading.group(2).strip() if heading and heading.group(1) == "#" else source.stem
 
@@ -180,7 +234,228 @@ def read_volume(source: Path) -> tuple[str, dict[str, str], dict[Path, Path]]:
         if ".." in relative.parts or not original.is_relative_to(images_root) or not original.is_file():
             raise ValueError(f"Immagine mancante o percorso non valido: {image}")
         images[relative] = original
-    return title, chapters, images
+    return Volume(title, pieces, images)
+
+
+@dataclass
+class Section:
+    text: str
+    words: list[str]
+    prose: list[str]
+    table: list[str]
+    counts: Counter[str]
+    anchors: list[str]
+
+
+@dataclass
+class Common:
+    # pagina comune -> (volume da cui proviene il testo, testo con ID rigenerati)
+    pages: dict[str, list[tuple[int, str]]]
+    # per volume: ID originale -> (pagina comune, nuovo ID)
+    moved: list[dict[str, tuple[str, str]]]
+
+
+def words_of(text: str) -> list[str]:
+    plain = ANCHOR_TAG.sub(" ", LINK_TARGET.sub(" ", IMAGE_TAG.sub(" ", text)))
+    decomposed = unicodedata.normalize("NFD", plain.casefold())
+    return WORD.findall("".join(char for char in decomposed if not unicodedata.combining(char)))
+
+
+def make_section(text: str) -> Section:
+    table = "\n".join(TABLE_ROW.findall(text))
+    words = words_of(text)
+    return Section(
+        text, words, words_of(TABLE_ROW.sub("", text)), words_of(table), Counter(words),
+        ANCHORED_HEADING.findall(text),
+    )
+
+
+def parse_sections(body: str) -> list[Section]:
+    return [make_section(part) for part in SECTION_START.split(body) if part.strip()]
+
+
+def word_differences(reference: list[str], candidate: list[str], *, tail_ok: bool = False) -> int:
+    """Conta le parole davvero diverse, ignorando gli errori di OCR su singole parole."""
+    differences = 0
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, reference, candidate, autojunk=False).get_opcodes():
+        if op == "equal" or (tail_ok and i1 >= len(reference)):
+            continue
+        left, right = "".join(reference[i1:i2]), "".join(candidate[j1:j2])
+        if left and right and SequenceMatcher(
+            None, left.translate(OCR_CONFUSIONS), right.translate(OCR_CONFUSIONS)
+        ).ratio() >= 0.7:
+            continue
+        differences += max(i2 - i1, j2 - j1)
+    return differences
+
+
+def match_difference(reference: Section, candidate: Section) -> int | None:
+    """Differenze reali tra due versioni della stessa sezione, o None se sono sezioni diverse."""
+    shorter = min(len(reference.words), len(candidate.words))
+    if not shorter or sum((reference.counts & candidate.counts).values()) < 0.6 * shorter:
+        return None
+    # La versione candidata può proseguire oltre il riferimento (pubblicità in fondo al volume);
+    # una tabella che l'OCR ha lasciato come figura in una sola versione non conta come differenza.
+    differences = word_differences(reference.prose, candidate.prose, tail_ok=True)
+    if reference.table and candidate.table:
+        differences += word_differences(reference.table, candidate.table)
+    return differences if differences <= round(0.02 * len(reference.words)) else None
+
+
+def find_variant(reference: Section, sections: list[Section], free: set[int]) -> tuple[int, int, Section] | None:
+    # Un titolo falso dell'OCR può spezzare una sezione: provo anche con sezioni consecutive.
+    for length in range(1, MAX_SECTION_RUN + 1):
+        best: tuple[int, int, Section] | None = None
+        best_differences = 0
+        for start in range(len(sections) - length + 1):
+            if not free.issuperset(range(start, start + length)):
+                continue
+            parts = sections[start:start + length]
+            candidate = parts[0] if length == 1 else make_section("".join(part.text for part in parts))
+            differences = match_difference(reference, candidate)
+            if differences is not None and (best is None or differences < best_differences):
+                best, best_differences = (start, start + length, candidate), differences
+        if best:
+            return best
+    return None
+
+
+def extra_paragraphs(variant: Section, reference: Section) -> str:
+    """Paragrafi e figure di una variante assenti nella versione comune."""
+    alts = {match["alt"] for match in IMAGE_TAG.finditer(reference.text)}
+    extras = []
+    for paragraph in re.split(r"\n[ \t]*\n", variant.text.strip()):
+        if paragraph.startswith("#"):
+            paragraph = paragraph.partition("\n")[2].strip()
+        words = make_section(paragraph).words
+        if words:
+            matched = sum(block.size for block in SequenceMatcher(
+                None, words, reference.words, autojunk=False).get_matching_blocks())
+            extra = matched < 0.5 * len(words)
+        else:
+            extra = any(
+                "/ornaments/" not in image["path"] and image["alt"] not in alts
+                for image in IMAGE_TAG.finditer(paragraph)
+            )
+        if extra:
+            extras.append(paragraph)
+    return "\n\n".join(extras)
+
+
+def ocr_penalties(first: list[str], second: list[str]) -> tuple[float, int, int]:
+    """Somiglianza e, per ciascuna versione, parole con cifre dove l'altra ha lettere (errori OCR)."""
+    matcher = SequenceMatcher(None, first, second, autojunk=False)
+    penalties = [0, 0]
+    for op, i1, i2, j1, j2 in matcher.get_opcodes():
+        if op != "replace" or i2 - i1 != j2 - j1:
+            continue
+        for left, right in zip(first[i1:i2], second[j1:j2]):
+            if left.translate(OCR_CONFUSIONS) == right.translate(OCR_CONFUSIONS):
+                penalties[0] += bool(re.search(r"[01]", left)) and not re.search(r"[01]", right)
+                penalties[1] += bool(re.search(r"[01]", right)) and not re.search(r"[01]", left)
+    return matcher.ratio(), penalties[0], penalties[1]
+
+
+def choose_variant(variants: dict[int, tuple[int, int, Section]]) -> int:
+    """Sceglie la versione più fedele: senza coda aggiuntiva, con meno errori OCR evidenti, poi più vicina alle altre."""
+    noise = dict.fromkeys(variants, 0)
+    closeness = dict.fromkeys(variants, 0.0)
+    for a, b in itertools.combinations(variants, 2):
+        ratio, first, second = ocr_penalties(variants[a][2].words, variants[b][2].words)
+        noise[a] += first
+        noise[b] += second
+        closeness[a] += ratio
+        closeness[b] += ratio
+    shortest = min(len(section.words) for _, _, section in variants.values())
+    return min(variants, key=lambda v: (
+        variants[v][1] - variants[v][0] > 1,
+        len(variants[v][2].words) > 1.2 * shortest,
+        noise[v],
+        -closeness[v],
+        v,
+    ))
+
+
+def has_content(text: str) -> bool:
+    return bool(re.sub(r"!\[[^\]\n]*\]\(images/ornaments/[^)]*\)", "", text).strip())
+
+
+def extract_common(volumes: list[Volume]) -> Common | None:
+    """Sposta in pagine comuni le sezioni identiche in tutti i volumi e lascia nei volumi il resto."""
+    pages: dict[str, list[tuple[int, str]]] = {}
+    moved: list[dict[str, tuple[str, str]]] = [{} for _ in volumes]
+    leftovers: list[dict[str, str]] = [{} for _ in volumes]
+    for filename in COMMON_PAGES:
+        sections = [parse_sections(volume.pieces[filename]) for volume in volumes]
+        free = [set(range(len(parts))) for parts in sections]
+        replacements: list[dict[int, str]] = [{} for _ in volumes]
+        found: list[tuple[int, str]] = []
+        ids: Counter[str] = Counter()
+        for index, parts in enumerate(sections):
+            for position in sorted(free[index]):
+                if position not in free[index] or not parts[position].words:
+                    continue
+                reference = parts[position]
+                variants = {index: (position, position + 1, reference)}
+                for other in range(len(volumes)):
+                    if other == index:
+                        continue
+                    match = find_variant(reference, sections[other], free[other])
+                    if match is None:
+                        break
+                    variants[other] = match
+                else:
+                    best = choose_variant(variants)
+                    source = variants[best][2]
+                    new_ids: list[str] = []
+
+                    def assign_id(match: re.Match[str]) -> str:
+                        title = ANCHOR_TAG.sub("", match[2]).strip()
+                        base = heading_id(title)
+                        if not base:
+                            return f"{match[1]} {title}"
+                        repeat = ids[base]
+                        ids[base] += 1
+                        new_ids.append(f"{base}-{repeat}" if repeat else base)
+                        return f"{match[1]} {title} {{#{new_ids[-1]}}}"
+
+                    found.append((best, HEADING.sub(assign_id, source.text).strip()))
+                    for other, (start, end, variant) in variants.items():
+                        free[other].difference_update(range(start, end))
+                        replacements[other][start] = "" if other == best else extra_paragraphs(variant, source)
+                        for k, old in enumerate(variant.anchors):
+                            moved[other][old] = (filename, new_ids[min(k, len(new_ids) - 1)] if new_ids else "")
+        if not found:
+            continue
+        pages[filename] = found
+        for index, parts in enumerate(sections):
+            kept = [
+                replacements[index][i] if i in replacements[index] else part.text
+                for i, part in enumerate(parts)
+                if i in replacements[index] or i in free[index]
+            ]
+            leftovers[index][filename] = "\n\n".join(text.strip() for text in kept if text.strip())
+
+    if not pages:
+        return None
+    for index, volume in enumerate(volumes):
+        volume.pieces = {
+            (APPENDIX_PAGE if filename == "magia.md" and filename in pages else filename):
+                leftovers[index].get(filename, body)
+            for filename, body in volume.pieces.items()
+            if has_content(leftovers[index].get(filename, body))
+        }
+    return Common(pages, moved)
+
+
+def namespace_images(text: str, volume: Volume, folder: str, images: dict[Path, Path]) -> str:
+    """Le figure del regolamento restano nella cartella del volume da cui è stato scelto il testo."""
+    def replace_image(match: re.Match[str]) -> str:
+        relative = Path(unquote(match["path"]))
+        images[COMMON_FOLDER / "images" / folder / relative.relative_to("images")] = volume.images[relative]
+        return f"![{match['alt']}](images/{folder}/{match['path'].removeprefix('images/')})"
+
+    return IMAGE_TAG.sub(replace_image, text)
 
 
 def link_to_adventure(rules: str) -> str:
@@ -205,13 +480,7 @@ def create_book(source: Path, output: Path) -> None:
     else:
         sources = [source]
 
-    title = "Sortilegio"
-    summary = ["# Summary", ""]
-    landing = [f"# {title}", ""]
-    if collection:
-        summary.extend([f"[{title}](volumi.md)", ""])
-    chapters: dict[Path, str] = {}
-    images: dict[Path, Path] = {}
+    entries: list[tuple[Path, Volume]] = []
     folders: set[str] = set()
     for markdown in sources:
         folder = Path()
@@ -222,10 +491,51 @@ def create_book(source: Path, output: Path) -> None:
             folders.add(slug)
             folder = Path(slug)
         try:
-            volume_title, volume_chapters, volume_images = read_volume(markdown)
+            entries.append((folder, read_volume(markdown)))
         except (OSError, ValueError) as error:
             raise ValueError(f"{markdown}: {error}") from error
-        volume_title = volume_title.removeprefix("Sortilegio - ")
+
+    volumes = [volume for _, volume in entries]
+    common = extract_common(volumes) if len(volumes) > 1 else None
+    route_table = []
+    for index, (folder, volume) in enumerate(entries):
+        routes = routes_for(volume.pieces, folder)
+        if common:
+            routes.update({
+                old: (COMMON_FOLDER / page, new) for old, (page, new) in common.moved[index].items()
+            })
+        route_table.append(routes)
+
+    title = "Sortilegio"
+    summary = ["# Summary", ""]
+    landing = [f"# {title}", ""]
+    if collection:
+        summary.extend([f"[{title}](volumi.md)", ""])
+    chapters: dict[Path, str] = {}
+    images: dict[Path, Path] = {}
+    if common:
+        pages = [(COMMON_FOLDER / filename, COMMON_PAGES[filename]) for filename in common.pages]
+        intro = COMMON_FOLDER / COMMON_START_PAGE
+        summary.append(f"- [{COMMON_TITLE}]({intro.as_posix()})")
+        summary.extend(f"    - [{label}]({page.as_posix()})" for page, label in pages)
+        landing.extend([f"## [{COMMON_TITLE}]({intro.as_posix()})", ""])
+        landing.extend(f"- [{label}]({page.as_posix()})" for page, label in pages)
+        landing.append("")
+        chapters[intro] = "\n".join([
+            f"# {COMMON_TITLE}", "", *(f"- [{label}]({page.name})" for page, label in pages),
+        ]) + "\n"
+        for filename, sections in common.pages.items():
+            page = COMMON_FOLDER / filename
+            parts = []
+            for index, text in sections:
+                folder, volume = entries[index]
+                text = route_links(text, page, route_table[index])
+                parts.append(namespace_images(text, volume, folder.name, images))
+            body = "\n\n".join(parts)
+            chapters[page] = (f"# {COMMON_PAGES[filename]}\n\n{body}" if filename == "regole.md" else body) + "\n"
+
+    for index, (folder, volume) in enumerate(entries):
+        volume_title = volume.title.removeprefix("Sortilegio - ")
         if not collection:
             title = volume_title
         toc_title = re.sub(r"^0\d+\s+-\s*", "", volume_title)
@@ -235,18 +545,21 @@ def create_book(source: Path, output: Path) -> None:
         summary.append(f"- {volume_link}")
         if collection:
             landing.extend([f"## {volume_link}", ""])
-        for filename, body in volume_chapters.items():
+        used: set[Path] = set()
+        for filename, body in volume.pieces.items():
             relative = folder / filename
+            body = route_links(body, relative, route_table[index]).strip() + "\n"
+            used.update(Path(unquote(image)) for image in IMAGE.findall(body))
             chapters[relative] = link_to_adventure(body) if filename == "regole.md" else body
             if filename == START_PAGE:
                 continue
-            entry = f"- [{CHAPTERS[filename]}]({relative.as_posix()})"
+            entry = f"- [{LABELS[filename]}]({relative.as_posix()})"
             summary.append(f"    {entry}")
             if collection:
                 landing.append(entry)
         if collection:
             landing.append("")
-        images.update((folder / relative, original) for relative, original in volume_images.items())
+        images.update((folder / relative, original) for relative, original in volume.images.items() if relative in used)
 
     if collection:
         chapters[Path("volumi.md")] = "\n".join(landing)

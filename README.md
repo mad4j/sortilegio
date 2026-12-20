@@ -30,12 +30,23 @@ report invece di diventare link rotti.
 tutti i volumi Markdown sotto `references/md/` in un unico progetto navigabile,
 escludendo i `report.md` di verifica. Ogni volume ha tre sezioni: **Regole**
 (`regole.md`), **Avventura** (`avventura.md`) e **Libro della magia** (`magia.md`).
-La pagina iniziale **Sortilegio** e il menu laterale mostrano le tre sezioni
-sotto il titolo di ciascun volume, senza il prefisso `Sortilegio - `. Il titolo
+Il generatore confronta il testo delle sezioni di regole e del Libro della magia
+nei volumi, tollerando gli errori OCR (cifre al posto di lettere, accenti, tabelle
+lasciate come figura). Quelle presenti in tutti i volumi vengono inserite una sola
+volta nella sezione iniziale **Introduzione** (`regolamento/introduzione.md`), che
+nel menu ha come sottosezioni **Regolamento** (`regolamento/regole.md`) e
+**Libro della magia** (`regolamento/magia.md`), usando la versione con meno errori OCR; i link
+dell'indice di ogni volume puntano lì. Nei volumi restano solo le parti diverse:
+**Introduzione** (introduzione, Libra con l'esempio del volume, mappa e foglio
+avventura), **Avventura** e, se avanzano contenuti non comuni dopo gli
+incantesimi (pubblicità di fine volume), una pagina **Appendice**. Con un solo
+volume o senza sezioni in comune non viene creato nessun Regolamento.
+La pagina iniziale **Sortilegio** e il menu laterale mostrano l'Introduzione comune e,
+sotto il titolo di ciascun volume, le sue sezioni, senza il prefisso `Sortilegio - `. Il titolo
 apre la copertina e l'indice (`inizio.md`); **Introduzione** apre direttamente
-la sezione delle regole. Ogni pagina delle regole ha anche un link
+la sezione delle regole del volume. Ogni pagina delle regole del volume ha anche un link
 **Inizia l'avventura**. Ciascun volume mantiene link e immagini nella propria
-cartella. Dai Markdown precedenti il generatore recupera i numeri
+cartella; le immagini del Regolamento stanno in `regolamento/images/<volume>/`. Dai Markdown precedenti il generatore recupera i numeri
 rimasti in citazioni o didascalie OCR e collega i riferimenti nel testo e nelle
 tabelle di incantesimi solo ai paragrafi presenti. I confini mancanti o ambigui
 e i riferimenti non risolti vengono segnalati. Il pannello Dadi mostra due dadi casuali all'apertura; un clic sui dadi li rilancia.
